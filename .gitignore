@@ -20,3 +20,12 @@ source/uploads/*.gif
 node_modules/
 dist/
 .env
+
+# Brand assets — PUBLIC repo: 공개 가능한 것만 (ASSETS.md "저장소 공개 범위")
+assets/profile/
+assets/card/*.ai
+assets/card/*.af
+assets/card/*.jpg
+assets/card/*.png
+assets/card/*.pdf
+assets/card/seoldi_card_back.svg
