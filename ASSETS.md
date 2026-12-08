@@ -11,7 +11,7 @@
 
 | 올림 | 올리지 않음 (`.gitignore`) |
 | --- | --- |
-| 로고 SVG · 파비콘 · 명함 로열 면 SVG(`seoldi_card_front.svg`, 연락처 없음) | `assets/profile/` 전체 · 명함 크림 면(연락처 있음: `seoldi_card_back.svg`, `명함 앞면/뒷면 PNG`, 인쇄 PDF) · 편집 원본(`*.af`, `*.ai`) · `assets/card/*.jpg` |
+| 로고 SVG · 파비콘 · 명함 앞면 SVG(`seoldi_card_front.svg`, 로열 면, 연락처 없음) | `assets/profile/` 전체 · 명함 뒷면(크림 면, 연락처 있음: `seoldi_card_back.svg`, 앞면/뒷면 PNG, 인쇄 PDF) · 편집 원본(`*.af`, `*.ai`) · `assets/card/*.jpg` |
 
 **증명사진은 어떤 경우에도 저장소에 올리지 않는다.**
 
@@ -20,19 +20,14 @@
 | 파일 | 용도 | 규격 | 배경 | 언제 씀 | 날짜 |
 | --- | --- | --- | --- | --- | --- |
 | `logo/logo.svg` | Sd! 레터마크 **기본형** (S 로열 `#0D21A5` · d 꼬리 잉크 `#1A1A1A` · ! 오렌지) | SVG, viewBox 78×58 | Cream(밝은 배경) | 기본. 밝은 배경 전부. seoldi.com 헤더 `img/logo.svg`와 같은 파일 | 2026-12-08 |
-| `logo/logo(dark).svg` | **어두운 배경용** (S `#F4EFE9` · d 꼬리 `#CCCCCC` · ! 오렌지). Figma `Logo_Dark`에서 내보냄 | SVG, viewBox 78×58 | Royal (Figma 원본 기준) | 로열·어두운 배경 | 2026-12-08 |
+| `logo/logo-reverse.svg` | **반전형** (S·d 모두 Cream `#F5F0E8` · ! 오렌지). 구 `logo(dark).svg` | SVG, viewBox 78×58 | Royal · Ink | 어두운 배경 전부 — Royal·Ink 둘 다 이 파일 하나 | 2026-12-08 |
 | `logo/20261208_logo_wordmark-seoldi-graphics_seoldi-com.svg` | 워드마크 "SEOLDI / GRAPHICS" | SVG, viewBox 380×131 | 밝은 배경 | seoldi.com 메인 표기 | 2026-12-08 |
 
-⚠️ **`logo(dark).svg`의 색이 결정과 다르다 — 확인 필요**
-- 결정(2026-12-08): 다크형 `d` = Cream `#F5F0E8`.
-- 파일: S(+d 몸통) = `#F4EFE9` — Cream과 1단계 차이, d 꼬리 = `#CCCCCC` 회색. 파일은 고치지 않았다.
-- CI의 "다크형"은 Ink 배경인데, Figma `Logo_Dark`는 **Royal 배경 위**에 있다 — 즉 CI의 **반전형**에 해당한다.
+**허용 변형은 기본형·반전형 두 가지** (옛 "다크형" 이름은 "반전형"으로 통일, 2026-12-08). 금지 규칙은 CI(`~/.claude/rules/brand.md`)가 원본.
 
-**허용 변형 · 금지 · 다크 d 색** — CI(`~/.claude/rules/brand.md`)가 원본.
+**여백(clear space)** — 사방 **로고 높이의 25%**. `logo.svg` 기준 그림 높이 57 → 약 14.3. 획 두께는 S·!·점 모두 약 11.4(가로의 14.6%)라 여백 ≈ 획 1.25개. **확정 (2026-12-08)** — 시험 이미지 3장 확인 후.
 
-**여백(clear space)** — 사방 **로고 높이의 25%**. `logo.svg` 기준 그림 높이 57 → 약 14.3. 획 두께는 S·!·점 모두 약 11.4(가로의 14.6%)라 여백 ≈ 획 1.25개. **상태: 결정됨, 시안 확인 전** — 시험 이미지(`pickle-handoff/career-outbox/design-system/captures/cs_*.png`)를 보고 확정.
-
-**최소 크기** — 화면 **가로 32px** · 인쇄 **10mm**. (CI v1.0의 16px/40px과 다름 — 새 값 우선)
+**최소 크기** — 화면 **가로 32px** · 인쇄 **10mm**. (CI v1.0의 16px/40px은 폐기, 2026-12-08 확정)
 
 ## 프로필 사진
 
@@ -41,16 +36,16 @@
 | `profile/20261208_profile_tablet-color_seoldi-com.jpg` | 1626×1994 JPG, 컬러 · 태블릿 든 상반신 | **대외 기본** (사이트·SNS·제안서) | 2026-12-08 |
 | `profile/20261208_profile_tablet-gray-nobg_seoldi-com.png` | 761×738 PNG(투명), 흑백 | seoldi.com about | 2026-12-08 |
 | `profile/20261208_profile_tablet-dark_business-card.png` | 943×666 PNG, 흑백 · 검정 배경 | 디지털 명함 | 2026-12-08 |
-| `profile/증명사진(정설옥).jpg` | 496×638 JPG | **이력서·관공서 서류 전용.** 저장소 금지 | — |
+| `profile/` 증명사진 (파일명 생략) | 496×638 JPG | **이력서·관공서 서류 전용.** 저장소 금지 | — |
 
 ## 명함 (실물 인쇄 완료)
 
 | 파일 | 무엇 | 저장소 |
 | --- | --- | --- |
-| `card/seoldi_card_front.svg` | **로열 면** — "Seoldi." 워드마크 · 크리에이티브 스튜디오 설디그래픽스 · seoldi.com. 연락처 없음. 1063×591 (= 90×50mm @300dpi) | 올림 |
-| `card/seoldi_card_back.svg` | **크림 면** — 로고 · 이름 · 직함 · 연락처 · 형압 미리보기(거울상 "Seoldi.") | 안 올림 (연락처) |
+| `card/seoldi_card_front.svg` | **앞면 = 로열 면** (확정) — "Seoldi." 워드마크 · 크리에이티브 스튜디오 설디그래픽스 · seoldi.com. 연락처 없음. 1063×591 (= 90×50mm @300dpi) | 올림 |
+| `card/seoldi_card_back.svg` | **뒷면 = 크림 면** — 로고 · 이름 · 직함 · 연락처 · 형압 미리보기(거울상 "Seoldi.") | 안 올림 (연락처) |
 | `card/명함 앞면 (FRONT).png` · `명함 뒷면 (BACK).png` | 두 면 2126×1182 미리보기 | 안 올림 (연락처) |
-| `card/명함_최종(인쇄).pdf` | 인쇄 넘긴 최종본, 3쪽 | 안 올림 (연락처) |
+| `card/명함_최종(인쇄).pdf` | 인쇄 넘긴 최종본, 3쪽 (1쪽 = 뒷면, 2쪽 = 앞면, 3쪽 = 형압판으로 보임) | 안 올림 (연락처) |
 | `card/명함.af` | Affinity Designer 편집 원본 — 클코가 열 수 없음 | 안 올림 |
 
 **실물 사양** (인쇄 PDF를 직접 읽은 결과)
@@ -65,10 +60,8 @@
 | 별색 이름 | **없음** | PDF 색공간 |
 | 폰트 | Montserrat(ExtraBold·SemiBold·Medium·Regular) · Pretendard SemiBold | PDF |
 | 후가공 | 형압 | 설옥님 답변 |
-| 형압 위치 | **"Seoldi." 워드마크** — PDF 3쪽이 흰 바탕에 검정 "Seoldi."만 있고, 2쪽(로열 면) 글자 위치와 0.1mm 안에서 겹침. 크림 면 SVG에도 같은 글자의 거울상 음각이 그려져 있음. **파일상으로는 이렇게 보이나 "형압판"이라는 표기는 없음** | PDF 3쪽 · SVG |
+| 형압 위치 | **"Seoldi." 워드마크** — PDF 3쪽이 흰 바탕에 검정 "Seoldi."만 있고, 2쪽(앞면·로열) 글자 위치와 0.1mm 안에서 겹침. 크림 면 SVG에도 같은 글자의 거울상 음각이 그려져 있음. **파일상으로는 이렇게 보이나 "형압판"이라는 표기는 없음** | PDF 3쪽 · SVG |
 | 용지 | **확인 안 됨** | — |
-
-⚠️ 이름이 엇갈림: SVG는 로열 면을 `front`라 부르고, 인쇄 PDF는 크림 면(연락처)을 1쪽에 둔다. 어느 쪽이 앞면인지는 설옥님 확인.
 
 ## 아이콘
 
@@ -89,23 +82,20 @@
 
 | 자산 | 편집 원본 |
 | --- | --- |
-| 로고 (기본·어두운 배경) | Figma `포트폴리오` 파일 · 섹션 `Section 1` (node `360-100`) — https://www.figma.com/design/cVzLmBaA6XXidNylSbSWbJ/포트폴리오?node-id=360-100 · 안에 `Logo_Light`(311:87), `Logo_Dark`(320:93) 프레임. 둘 다 `Logo` 컴포넌트의 인스턴스라 **컴포넌트 본체는 다른 노드에 있음** |
+| 로고 (기본·반전) | Figma `포트폴리오` 파일. **컴포넌트 본체 = `Logo` (node `13:232`, 페이지 `CI/BI`)** — 기본형 색. 쓰임 섹션 `Section 1` (node `360-100`) — https://www.figma.com/design/cVzLmBaA6XXidNylSbSWbJ/포트폴리오?node-id=360-100 · `Logo_Light`(311:87) = 기본형, `Logo_Reverse`(320:93, 구 `Logo_Dark`) = 반전형. **반전형 색은 본체가 아니라 인스턴스 덮어쓰기(override)로만 있음** |
 | 명함 | `assets/card/명함.af` (Affinity Designer) |
 | 옛 초록 로고 (쓰지 않음) | `D:\Drive(G)\10_Seoldi_Graphics\14_포트폴리오_제안서\10_Company\로고(설디그래픽스).ai` |
 
 ## 빠진 것
 
-1. **Ink 배경용 로고** — Figma에는 Cream·Royal 두 배경만 있다.
-2. **파비콘 세트** — `favicon.ico`·`apple-touch-icon`(180px)·SVG 파비콘 없음.
-3. **SNS 프로필 이미지(원형 크롭용)** — 따로 정한 파일 없음.
+1. **파비콘 세트** — `favicon.ico`·`apple-touch-icon`(180px)·SVG 파비콘 없음.
+2. **SNS 프로필 이미지(원형 크롭용)** — 따로 정한 파일 없음.
 
 ## 질문 (설옥님만 아는 것)
 
-1. `logo(dark).svg`를 결정대로 S·d 모두 `#F5F0E8`로 다시 내보낼지, 지금 색(`#F4EFE9`·`#CCCCCC`)을 정식으로 할지
-2. 명함 어느 면이 앞면인지 (SVG 이름과 PDF 순서가 반대)
-3. 명함 용지
-4. 한글·괄호 파일 이름(`logo(dark).svg`, `명함 앞면 (FRONT).png` 등)을 이름 규칙에 맞춰 바꿀지
-5. CI v1.0 최소 크기 16px/40px을 폐기할지
+1. 명함 용지·재단 크기 — 인쇄 완료라 기록만. 지금은 "확인 안 됨"
+2. Figma 색 스타일 `Beige`가 `#F4EFE9`로 브랜드 Cream `#F5F0E8`과 1단계 다름 — 스타일 값을 맞출지
+3. 명함 파일 이름(`명함 앞면 (FRONT).png` 등 한글·괄호) — 저장소에 안 올라가는 파일이라 그대로 둠. 바꿀지
 
 ## 갱신 규칙
 
