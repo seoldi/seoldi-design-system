@@ -2,7 +2,8 @@
    - 머리줄: <header data-top></header> 자리에 그린다
    - 바닥줄: <footer data-foot></footer> 자리에 그린다
    - 로고:  <span class="sd-mark" data-v="base|reverse|auto"></span>
-            base = 기본형(Royal S · Ink d) / reverse = 반전형(Peri S · Cream d) / auto = 현재 테마를 따름
+            base = 기본형(Royal S · Ink d) / reverse = 반전형 Royal 배경용(Peri S · Cream d)
+            neon = 반전형 다크 배경용(일렉트릭 블루 S · Cream d · 원본 오렌지 !, 48px 이상이면 S 글로우) / auto = 현재 테마를 따름
    - 테마:  다크가 기본. 라이트는 html[data-theme="light"]. 선택은 localStorage에 남긴다. */
 (function () {
   var root = document.documentElement;
@@ -24,20 +25,29 @@
     d:    'M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z'
   };
   var COLORS = {
-    base:    { s: '#0D21A5', d: '#1A1A1A' },
-    reverse: { s: '#B9C7F8', d: '#F5F0E8' },
-    auto:    { s: 'var(--sg-logo-s)', d: 'var(--sg-logo-d)' }
+    base:    { s: '#0D21A5', d: '#1A1A1A', b: '#F97316', g: '' },
+    reverse: { s: '#B9C7F8', d: '#F5F0E8', b: '#F97316', g: '' },
+    neon:    { s: '#3B82F6', d: '#F5F0E8', b: '#F97316', g: 'rgba(59,130,246,.55)' },
+    auto:    { s: 'var(--sg-logo-s)', d: 'var(--sg-logo-d)', b: 'var(--sg-logo-bang)', g: 'var(--sg-logo-glow)' }
   };
-  function mark(v) {
-    var c = COLORS[v] || COLORS.auto;
-    return '<svg viewBox="0 0 78 58" width="100%" role="img" aria-label="Sd!">' +
-      '<path d="' + P.bang + '" fill="#F97316"/><path d="' + P.dot + '" fill="#F97316"/>' +
-      '<path d="' + P.s + '" style="fill:' + c.s + '"/><path d="' + P.d + '" style="fill:' + c.d + '"/></svg>';
+  var GLOW_MIN = 48;   // 이 너비 이상에서만 글로우. 32px 이하(머리줄·바닥줄)와 인쇄는 단색
+  var uid = 0;
+  function mark(v, glow) {
+    var c = COLORS[v] || COLORS.auto, id = 'sgglow' + (++uid);
+    // 글로우: 화면 픽셀 약 12px 번짐 = viewBox 기준으로 환산(가로 78 단위)
+    var defs = glow && c.g ? '<defs><filter id="' + id + '" x="-40%" y="-40%" width="180%" height="180%">' +
+      '<feDropShadow dx="0" dy="0" stdDeviation="' + glow + '" style="flood-color:' + c.g + '"/></filter></defs>' : '';
+    return '<svg viewBox="0 0 78 58" width="100%" role="img" aria-label="Sd!" style="overflow:visible">' + defs +
+      '<path d="' + P.bang + '" style="fill:' + c.b + '"/><path d="' + P.dot + '" style="fill:' + c.b + '"/>' +
+      '<path d="' + P.s + '" style="fill:' + c.s + '"' + (defs ? ' filter="url(#' + id + ')"' : '') + '/>' +
+      '<path d="' + P.d + '" style="fill:' + c.d + '"/></svg>';
   }
   function paintMarks(scope) {
     (scope || document).querySelectorAll('.sd-mark').forEach(function (el) {
       el.style.display = 'block';
-      el.innerHTML = mark(el.getAttribute('data-v') || 'auto');
+      var w = el.getBoundingClientRect().width;
+      var glow = w >= GLOW_MIN ? (12 * 78 / w / 2).toFixed(2) : 0;   // 12px 번짐 → stdDeviation(=반경/2)
+      el.innerHTML = mark(el.getAttribute('data-v') || 'auto', glow);
     });
   }
 

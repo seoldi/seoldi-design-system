@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>설디그래픽스 · 브랜드 가이드</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="tokens.css?v=20261210c">
-<link rel="stylesheet" href="site.css?v=20261210c">
-<script src="site.js?v=20261210c"></script>
+<link rel="stylesheet" href="tokens.css?v=20261210d">
+<link rel="stylesheet" href="site.css?v=20261210d">
+<script src="site.js?v=20261210d"></script>
 <style>
   .clear-demo { display: grid; place-items: center; padding: var(--sg-space-3); background: #F7F8FA; border: 1px solid var(--sg-line); border-radius: 16px; }
   .clear-box { position: relative; padding: 44.6px; outline: 1px dashed #E03E1A; }   /* 로고 가로 240 → 높이 178.5 × 0.25 = 44.6 */
@@ -42,22 +42,26 @@
   <section class="sec" id="logo">
     <div class="head">
       <div><p class="kicker">LOGO SYSTEM</p><h2 class="h2">Sd! 마크는 두 가지만 씁니다.</h2></div>
-      <p class="body" style="margin:0">S(설) · d(디) · !(스템과 점). 밝은 배경에는 <strong>기본형</strong>, 어두운 배경(Royal·Ink·Night)에는 <strong>반전형</strong> 하나를 씁니다. 옛 "다크형"은 반전형으로 합쳤습니다(2026-12-08).</p>
+      <p class="body" style="margin:0">S(설) · d(디) · !(스템과 점). 밝은 배경에는 <strong>기본형</strong>, 어두운 배경에는 <strong>반전형</strong>을 씁니다. 반전형은 배경에 따라 S 색만 갈립니다 — Night·Ink는 <strong>일렉트릭 블루 #3B82F6</strong>(48px 이상이면 은은한 블루 글로우, 32px 이하·인쇄는 단색), Royal은 Peri #B9C7F8. 느낌표는 모든 형에서 원본 오렌지 #F97316. 옛 "다크형"은 반전형으로 합쳤습니다(2026-12-08).</p>
     </div>
-    <div class="g2">
+    <div class="g3">
       <div class="swatch">
         <div class="face f-light"><span class="tag">BASE</span><span class="sd-mark" data-v="base"></span></div>
-        <div class="meta"><h3 class="h3">기본형</h3><p class="cap">Royal S #0D21A5 · Ink d #1A1A1A · Orange ! — Snow·흰 배경 등 밝은 배경</p></div>
+        <div class="meta"><h3 class="h3">기본형</h3><p class="cap">Royal S #0D21A5 · Ink d #1A1A1A · Orange ! #F97316 — Snow·흰 배경 등 밝은 배경</p></div>
       </div>
       <div class="swatch">
-        <div class="face f-royal"><span class="tag">REVERSE</span><span class="sd-mark" data-v="reverse"></span></div>
-        <div class="meta"><h3 class="h3">반전형</h3><p class="cap">Peri S #B9C7F8 · Cream d #F5F0E8 · Orange ! — Royal·Ink·Night 배경 공용</p></div>
+        <div class="face f-night"><span class="tag">REVERSE · DARK</span><span class="sd-mark" data-v="neon"></span></div>
+        <div class="meta"><h3 class="h3">반전형 — 다크</h3><p class="cap">Electric S #3B82F6 + 블루 글로우(48px 이상) · Cream d #F5F0E8 · Orange ! #F97316 — Night·Ink 배경</p></div>
+      </div>
+      <div class="swatch">
+        <div class="face f-royal"><span class="tag">REVERSE · ROYAL</span><span class="sd-mark" data-v="reverse"></span></div>
+        <div class="meta"><h3 class="h3">반전형 — Royal</h3><p class="cap">Peri S #B9C7F8 · Cream d #F5F0E8 · Orange ! #F97316 — Royal 배경 (블루 위 블루라 일렉트릭 S는 쓰지 않음)</p></div>
       </div>
     </div>
     <div class="g3" style="margin-top: var(--sg-space-2)">
-      <div class="swatch"><div class="face f-night" style="aspect-ratio:16/9"><span class="tag">ON NIGHT</span><span class="sd-mark" data-v="reverse" style="width:96px"></span></div></div>
-      <div class="swatch"><div class="face f-ink" style="aspect-ratio:16/9"><span class="tag">ON INK</span><span class="sd-mark" data-v="reverse" style="width:96px"></span></div></div>
-      <div class="swatch"><div class="face" style="aspect-ratio:16/9;background:#fff"><span class="tag" style="color:#666">ON WHITE</span><span class="sd-mark" data-v="base" style="width:96px"></span></div></div>
+      <div class="swatch"><div class="face f-night" style="aspect-ratio:16/9"><span class="tag">ON NIGHT · 96 글로우</span><span class="sd-mark" data-v="neon" style="width:96px"></span></div></div>
+      <div class="swatch"><div class="face f-night" style="aspect-ratio:16/9"><span class="tag">ON NIGHT · 32 단색</span><span class="sd-mark" data-v="neon" style="width:32px"></span></div></div>
+      <div class="swatch"><div class="face f-ink" style="aspect-ratio:16/9"><span class="tag" style="color:#B9C7F8">ON INK · 96 글로우</span><span class="sd-mark" data-v="neon" style="width:96px"></span></div></div>
     </div>
   </section>
 
@@ -76,10 +80,10 @@
         </div>
       </div>
       <div class="sizes">
-        <figure><span class="sd-mark" data-v="reverse" style="width:96px"></span><figcaption>96px · 머리글</figcaption></figure>
-        <figure><span class="sd-mark" data-v="reverse" style="width:48px"></span><figcaption>48px</figcaption></figure>
-        <figure><span class="sd-mark" data-v="reverse" style="width:32px"></span><figcaption>32px · 최소</figcaption></figure>
-        <figure class="bad"><span class="sd-mark" data-v="reverse" style="width:24px"></span><figcaption><span class="no" style="color:#9A9A9A">24px · 금지</span></figcaption></figure>
+        <figure><span class="sd-mark" data-v="neon" style="width:96px"></span><figcaption>96px · 글로우</figcaption></figure>
+        <figure><span class="sd-mark" data-v="neon" style="width:48px"></span><figcaption>48px · 글로우</figcaption></figure>
+        <figure><span class="sd-mark" data-v="neon" style="width:32px"></span><figcaption>32px · 최소 · 단색</figcaption></figure>
+        <figure class="bad"><span class="sd-mark" data-v="neon" style="width:24px"></span><figcaption><span class="no" style="color:#9A9A9A">24px · 금지</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -148,11 +152,11 @@
       <div class="swatch dd"><div class="face f-light"><span class="sd-mark" data-v="base"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">밝은 배경 + 기본형</span></div></div>
       <div class="swatch dd"><div class="face f-light"><span class="sd-mark" data-v="base" style="transform:scaleX(.6)"></span></div><div class="meta"><span class="no">금지</span><span class="cap">왜곡·늘림</span></div></div>
       <div class="swatch dd"><div class="face f-light"><span class="sd-mark" data-v="base" style="transform:rotate(-18deg)"></span></div><div class="meta"><span class="no">금지</span><span class="cap">회전</span></div></div>
-      <div class="swatch dd"><div class="face f-light"><span class="sd-mark" data-v="base" style="filter:drop-shadow(0 8px 12px rgba(13,33,165,.5))"></span></div><div class="meta"><span class="no">금지</span><span class="cap">그림자·효과</span></div></div>
+      <div class="swatch dd"><div class="face f-light"><span class="sd-mark" data-v="base" style="filter:drop-shadow(0 8px 12px rgba(13,33,165,.5))"></span></div><div class="meta"><span class="no">금지</span><span class="cap">그림자·효과 (예외: 다크 48px 이상 S 블루 글로우)</span></div></div>
       <div class="swatch dd"><div class="face f-royal"><span class="sd-mark" data-v="reverse"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">어두운 배경 + 반전형</span></div></div>
       <div class="swatch dd"><div class="face f-royal"><span class="sd-mark" data-v="base"></span></div><div class="meta"><span class="no">금지</span><span class="cap">어두운 배경에 기본형</span></div></div>
       <div class="swatch dd"><div class="face" style="background:#B9C7F8"><span class="sd-mark" data-v="reverse"></span></div><div class="meta"><span class="no">금지</span><span class="cap">저대비 배경</span></div></div>
-      <div class="swatch dd"><div class="face f-night"><span class="sd-mark" data-v="reverse" style="width:24px"></span></div><div class="meta"><span class="no">금지</span><span class="cap">가로 32px 미만</span></div></div>
+      <div class="swatch dd"><div class="face f-night"><span class="sd-mark" data-v="neon" style="width:24px"></span></div><div class="meta"><span class="no">금지</span><span class="cap">가로 32px 미만</span></div></div>
     </div>
   </section>
 </main>

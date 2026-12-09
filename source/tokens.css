@@ -29,6 +29,8 @@
   --sg-orange:    #F97316;   /* 로고 ! 전용 (브랜드 원본) */
   --sg-signal:    #FF4D1C;   /* 시그널 레드-오렌지(다크) — 점·선 1% 포인트 */
   --sg-signal-lt: #E03E1A;   /* 시그널 레드-오렌지(라이트) */
+  --sg-electric:  #3B82F6;   /* 일렉트릭 블루 — 다크 반전형 로고 S (2026-12-10 확정) */
+  --sg-electric-dk: #2563EB; /* 일렉트릭 블루 진한 쪽 (대안) */
   --sg-orange-dk: #C2410C;   /* (v2.0 라이트 오렌지 — 2026-12-10 #D9480F로 교체) */
   --sg-ink:       #1A1A1A;   /* 라이트 본문 · 기본형 d */
   --sg-ink-soft:  #2A2A2A;   /* 다크 구분선 */
@@ -53,8 +55,10 @@
   --sg-accent-fill: var(--sg-royal-hi);   /* 버튼·배지 면 */
   --sg-on-accent:   var(--sg-white);
   --sg-hot:         var(--sg-signal);     /* 점·선 전용 — Night 위 5.9:1 */
-  --sg-logo-s:      var(--sg-peri);       /* 반전형 */
+  --sg-logo-s:      var(--sg-electric);   /* 반전형(다크) — 확정. Royal 배경 위 반전형은 Peri 그대로 */
   --sg-logo-d:      var(--sg-cream);
+  --sg-logo-bang:   var(--sg-orange);     /* 로고 ! — 브랜드 원본 #F97316 유지 (시그널 #FF4D1C는 UI 점·선 전용) */
+  --sg-logo-glow:   rgba(59,130,246,.55); /* 48px 이상에서만 S 뒤 글로우. 32px 이하·인쇄는 단색 */
 
   /* ── 3. 글꼴 ─────────────────────────────────────────────── */
   --sg-font-title: 'Paperlogy', 'Pretendard Variable', Pretendard, sans-serif;  /* 제목 — 한글·영문·큰 숫자 모두 Paperlogy */
@@ -113,6 +117,8 @@
   --sg-hot:         var(--sg-signal-lt);  /* 점·선 전용 — Snow 위 4.06:1 (비텍스트 3:1 통과) */
   --sg-logo-s:      var(--sg-royal);      /* 기본형 — 브랜드 원본 고정 (2026-12-10) */
   --sg-logo-d:      var(--sg-ink);
+  --sg-logo-bang:   var(--sg-orange);     /* 기본형 ! — 원본 */
+  --sg-logo-glow:   transparent;          /* 라이트에는 글로우 없음 */
 }
 
 /* ── 글꼴 파일 (경로는 이 파일 기준: source/fonts/) ───────── */

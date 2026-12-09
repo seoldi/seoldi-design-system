@@ -20,10 +20,12 @@
 | 파일 | 용도 | 규격 | 배경 | 언제 씀 | 날짜 |
 | --- | --- | --- | --- | --- | --- |
 | `logo/logo.svg` | Sd! 레터마크 **기본형** (S 로열 `#0D21A5` · d 꼬리 잉크 `#1A1A1A` · ! 오렌지) | SVG, viewBox 78×58 | Cream(밝은 배경) | 기본. 밝은 배경 전부. seoldi.com 헤더 `img/logo.svg`와 같은 파일 | 2026-12-08 |
-| `logo/logo-reverse.svg` | **반전형** (S 연파랑 Peri `#B9C7F8` · d 꼬리 Cream `#F5F0E8` · ! 오렌지). 구 `logo(dark).svg`. **2026-12-09 S를 Cream → Peri로 변경**(기본형처럼 푸른 S, 어두운 배경에서 보이는 밝기) | SVG, viewBox 78×58 | Royal · Ink | 어두운 배경 전부 — Royal·Ink 둘 다 이 파일 하나 | 2026-12-09 |
+| `logo/logo-reverse.svg` | **반전형** (S 연파랑 Peri `#B9C7F8` · d 꼬리 Cream `#F5F0E8` · ! 오렌지). 구 `logo(dark).svg`. **2026-12-09 S를 Cream → Peri로 변경**(기본형처럼 푸른 S, 어두운 배경에서 보이는 밝기) | SVG, viewBox 78×58 | Royal | Royal 배경 (2026-12-10부터 Night·Ink는 아래 다크 파일) | 2026-12-09 |
+| `logo/logo-reverse-dark.svg` | **반전형 — 다크** (S 일렉트릭 블루 `#3B82F6` · d Cream `#F5F0E8` · ! 오렌지 `#F97316`) | SVG, viewBox 78×58 | Night `#0D0D0F` · Ink | 어두운 배경의 32px 이하·헤더·바닥줄·인쇄 (글로우 없음) | 2026-12-10 |
+| `logo/logo-reverse-dark-glow.svg` | 반전형 — 다크 + S 블루 글로우(`feDropShadow` σ3, 55%) | SVG, viewBox -8 -8 94 74 (글로우 여백 8 포함) | Night · Ink | 48px 이상 큰 로고 — 히어로·영상·덱 커버 | 2026-12-10 |
 | `logo/20261208_logo_wordmark-seoldi-graphics_seoldi-com.svg` | 워드마크 "SEOLDI / GRAPHICS" | SVG, viewBox 380×131 | 밝은 배경 | seoldi.com 메인 표기 | 2026-12-08 |
 
-**허용 변형은 기본형·반전형 두 가지** (옛 "다크형" 이름은 "반전형"으로 통일, 2026-12-08). 금지 규칙은 CI(`~/.claude/rules/brand.md`)가 원본.
+**허용 변형은 기본형·반전형 두 가지** (옛 "다크형" 이름은 "반전형"으로 통일, 2026-12-08). 반전형은 배경에 따라 S 색만 갈림 — Royal = Peri, Night·Ink = 일렉트릭 블루(48px 이상 글로우) (2026-12-10). 금지 규칙은 CI(`~/.claude/rules/brand.md`)가 원본.
 
 **여백(clear space)** — 사방 **로고 높이의 25%**. `logo.svg` 기준 그림 높이 57 → 약 14.3. 획 두께는 S·!·점 모두 약 11.4(가로의 14.6%)라 여백 ≈ 획 1.25개. **확정 (2026-12-08)** — 시험 이미지 3장 확인 후.
 
