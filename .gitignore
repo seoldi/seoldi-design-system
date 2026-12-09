@@ -29,3 +29,6 @@ assets/card/*.jpg
 assets/card/*.png
 assets/card/*.pdf
 assets/card/seoldi_card_back.svg
+
+# 서버 원본 백업 — 로컬 보관만 (v1-source와 중복)
+_archive/server-backup-*/

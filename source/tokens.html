@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설디그래픽스 · 디자인 토큰</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+<style>
+  .space-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--sg-space-2); align-items: center; padding: var(--sg-space-1) 0; }
+  .space-bar { height: 24px; background: var(--sg-accent-fill); border-radius: 4px; }
+  .scale-row { display: grid; grid-template-columns: 240px 1fr; gap: var(--sg-space-3); align-items: baseline; padding: var(--sg-space-2) 0; border-bottom: 1px solid var(--sg-line); overflow: hidden; }
+  .scale-row > p { margin: 0; white-space: nowrap; }
+  /* 1920×1080 덱 판 — 1/2 축소(960×540) */
+  .deck { position: relative; width: 960px; max-width: 100%; aspect-ratio: 16 / 9; background: #0D0D0F; border-radius: 8px; overflow: hidden; border: 1px solid var(--sg-line); }
+  .deck .m { position: absolute; left: 7.5%; right: 7.5%; top: 13.333%; bottom: 13.333%; outline: 1px dashed rgba(139,150,242,.6);
+             background: repeating-linear-gradient(90deg, rgba(51,70,214,.16) 0 6.985%, transparent 6.985% 8.456%); }
+  .deck .bar { position: absolute; left: 7.5%; right: 7.5%; height: 2.4%; font: 600 12px/1 var(--sg-font-latin); color: rgba(245,240,232,.42); display: flex; justify-content: space-between; align-items: center; }
+  .deck .bar.t { top: 4.444%; } .deck .bar.b { bottom: 4.444%; }
+  .deck .rule { position: absolute; left: 7.5%; right: 7.5%; height: 1px; background: rgba(245,240,232,.12); }
+  .deck .rule.t { top: 8.148%; } .deck .rule.b { bottom: 8.148%; }
+  .deck .lab { position: absolute; font: 500 12px/1 var(--sg-font-body); color: #F97316; }
+</style>
+</head>
+<body>
+<header data-top></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">02 · TOKENS</p>
+    <h1 class="h1">디자인 토큰</h1>
+    <p class="lead">원본은 <code>seoldi-Branding/brand-tokens.css</code> 하나입니다. 이 화면은 그 사본(<code>tokens.css</code>)으로 그립니다.</p>
+    <pre class="code">&lt;link rel="stylesheet" href="brand-tokens.css"&gt;
+&lt;html data-theme="light"&gt;  &lt;!-- 라이트가 필요할 때만. 기본은 다크 --&gt;
+
+.title { font: 700 var(--sg-text-h1)/1.1 var(--sg-font-title); color: var(--sg-text); }
+.note  { color: var(--sg-hot); }   /* 오렌지는 글자·선만 */</pre>
+  </section>
+
+  <!-- 색 -->
+  <section class="sec" id="color">
+    <div class="head">
+      <div><p class="kicker">COLOR · ROLE TOKENS</p><h2 class="h2">컴포넌트는 역할 토큰만 씁니다.</h2></div>
+      <p class="body" style="margin:0">원시 팔레트는 모드와 무관하게 고정입니다. 역할 토큰은 다크(기본)·라이트에서 값이 바뀝니다. 대비는 본문 4.5:1, 24px 이상 3:1이 기준입니다.</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>역할 토큰</th><th>다크 (기본)</th><th>라이트</th><th>쓰는 곳</th></tr></thead>
+      <tbody>
+        <tr><td><code>--sg-bg</code></td><td><span class="chip" style="background:#0D0D0F"></span>#0D0D0F Night</td><td><span class="chip" style="background:#F5F0E8"></span>#F5F0E8 Cream</td><td>배경</td></tr>
+        <tr><td><code>--sg-surface</code></td><td><span class="chip" style="background:#16161A"></span>#16161A</td><td><span class="chip" style="background:#FFFFFF"></span>#FFFFFF</td><td>카드·표면</td></tr>
+        <tr><td><code>--sg-line</code></td><td><span class="chip" style="background:#2A2A2A"></span>#2A2A2A</td><td><span class="chip" style="background:#E8E0D2"></span>#E8E0D2</td><td>구분선</td></tr>
+        <tr><td><code>--sg-text</code></td><td><span class="chip" style="background:#F5F0E8"></span>#F5F0E8 · 17.1:1</td><td><span class="chip" style="background:#1A1A1A"></span>#1A1A1A · 15.3:1</td><td>본문</td></tr>
+        <tr><td><code>--sg-text-mute</code></td><td><span class="chip" style="background:#9A9A9A"></span>#9A9A9A · 6.9:1</td><td><span class="chip" style="background:#666666"></span>#666666 · 5.1:1</td><td>보조 글자</td></tr>
+        <tr><td><code>--sg-accent</code></td><td><span class="chip" style="background:#8B96F2"></span>#8B96F2 · 7.2:1</td><td><span class="chip" style="background:#0D21A5"></span>#0D21A5 · 10.4:1</td><td>링크·강조 글자</td></tr>
+        <tr><td><code>--sg-accent-fill</code></td><td><span class="chip" style="background:#3346D6"></span>#3346D6</td><td><span class="chip" style="background:#0D21A5"></span>#0D21A5</td><td>버튼·배지 면 (흰 글자)</td></tr>
+        <tr><td><code>--sg-hot</code></td><td><span class="chip" style="background:#F97316"></span>#F97316 · 6.9:1</td><td><span class="chip" style="background:#C2410C"></span>#C2410C · 4.56:1</td><td>오렌지 글자·선 — 면 금지</td></tr>
+        <tr><td><code>--sg-logo-s / -d</code></td><td>#B9C7F8 / #F5F0E8 (반전형)</td><td>#0D21A5 / #1A1A1A (기본형)</td><td>로고 자동 전환</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 글자 크기 -->
+  <section class="sec" id="type">
+    <div class="head">
+      <div><p class="kicker">TYPE SCALE</p><h2 class="h2">여섯 단계 밖으로 나가지 않습니다.</h2></div>
+      <p class="body" style="margin:0">자간은 크기에 반비례, 행간은 크기에 비례합니다. 예외는 코드 14px 하나. 숫자가 줄 서는 표에는 <code>tabular-nums</code>를 겁니다.</p>
+    </div>
+    <div class="scale-row"><div><b>Display</b><p class="cap num">96 / 모바일 44 · Paperlogy 700 · 1.05 · -0.03em<br><code>--sg-text-display</code></p></div><p class="display">설디 96</p></div>
+    <div class="scale-row"><div><b>H1</b><p class="cap num">64 / 34 · Paperlogy 700 · 1.10 · -0.025em<br><code>--sg-text-h1</code></p></div><p class="h1">기획부터 구현까지</p></div>
+    <div class="scale-row"><div><b>H2</b><p class="cap num">40 / 26 · Paperlogy 600 · 1.20 · -0.02em<br><code>--sg-text-h2</code></p></div><p class="h2">설디그래픽스가 잇습니다</p></div>
+    <div class="scale-row"><div><b>H3</b><p class="cap num">24 / 20 · Paperlogy 600 · 1.40 · -0.01em<br><code>--sg-text-h3</code></p></div><p class="h3">현장 데이터를 한 화면으로</p></div>
+    <div class="scale-row"><div><b>Body</b><p class="cap num">16 · Pretendard 400/600 · 1.70 · -0.01em<br><code>--sg-text-body</code></p></div><p>본문은 16px입니다. 강조는 <strong>600</strong>으로만 합니다.</p></div>
+    <div class="scale-row"><div><b>Caption</b><p class="cap num">12 / 13 · Pretendard 500 · 1.50 · +0.01em<br><code>--sg-text-caption</code></p></div><p class="cap">메타 · 라벨 · 출처 2026-12-10</p></div>
+    <div class="scale-row"><div><b>Code</b><p class="cap num">14 고정 · D2Coding 400 · 1.60 · 0<br><code>--sg-text-code</code></p></div><p><code style="box-shadow:none;padding:0;font-size:14px">const gap = [8, 24, 48, 96];</code></p></div>
+  </section>
+
+  <!-- 간격 -->
+  <section class="sec" id="space">
+    <div class="head">
+      <div><p class="kicker">SPACING</p><h2 class="h2">간격은 네 단계뿐입니다.</h2></div>
+      <p class="body" style="margin:0">모든 간격은 8의 배수이고, 그중 8 / 24 / 48 / 96만 씁니다. <strong>그리드를 깨는 것은 허용, 여백을 넘는 것은 불허.</strong></p>
+    </div>
+    <div class="space-row"><span class="num"><code>--sg-space-1</code> 8</span><div class="space-bar" style="width:8px"></div></div>
+    <div class="space-row"><span class="num"><code>--sg-space-2</code> 24</span><div class="space-bar" style="width:24px"></div></div>
+    <div class="space-row"><span class="num"><code>--sg-space-3</code> 48</span><div class="space-bar" style="width:48px"></div></div>
+    <div class="space-row"><span class="num"><code>--sg-space-4</code> 96</span><div class="space-bar" style="width:96px"></div></div>
+  </section>
+
+  <!-- 덱 격자 -->
+  <section class="sec" id="deck">
+    <div class="head">
+      <div><p class="kicker">DECK · VIDEO GRID (1920 × 1080)</p><h2 class="h2">머리줄·바닥줄은 위아래 48.</h2></div>
+      <p class="body" style="margin:0">덱과 영상은 브랜드 간격을 상속합니다. 본문 좌우 <strong>144</strong>(= 24 × 6), 12컬럼 114 / 24, 6줄 112 / 24, 기준선 8. 킥커·배지·바닥줄은 위아래 끝 <strong>48</strong>, 가는 선은 <strong>88</strong>. 본문은 두 바 사이 가운데에 둡니다.</p>
+    </div>
+    <div class="deck" role="img" aria-label="1920×1080 덱 격자 축소도">
+      <div class="bar t"><span>AX CASES · 01</span><span>01 / 06</span></div>
+      <div class="rule t"></div>
+      <div class="m"></div>
+      <div class="rule b"></div>
+      <div class="bar b"><span>seoldi.com</span><span class="sd-mark" data-v="reverse" style="width:16px;opacity:.5"></span></div>
+      <span class="lab" style="left:1%;top:48%">144</span>
+      <span class="lab" style="left:50%;top:0.6%">48</span>
+    </div>
+    <p class="cap" style="margin-top:var(--sg-space-1)">1/2 축소. 파란 띠 = 12컬럼, 점선 = 본문 영역(사방 144). 검수: 바를 뺀 본문 기준 사방 ±8px, 바는 위아래 48 ±2px. 축소도의 로고는 실제 덱에서 가로 32px.</p>
+  </section>
+</main>
+
+<footer data-foot></footer>
+</body>
+</html>

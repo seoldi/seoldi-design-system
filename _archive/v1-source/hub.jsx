@@ -118,7 +118,7 @@ function HubPreviewTemplates() {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, padding: 14 }}>
       {tiles.map((t, i) => (
         <div key={i} style={{ aspectRatio: '4/5', background: t.bg, border: t.bg === SG.cream ? `1px solid ${SG.creamDk}` : 'none', borderRadius: 6, padding: 10, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', position: 'relative' }}>
-          <SGLogoMark size={16} cdColor={t.bg === SG.ink ? SG.royal : (t.bg === SG.royal ? SG.cream : SG.royal)} bangColor={SG.orange} footColor={t.bg === SG.ink ? SG.cream : SG.ink} />
+          <SGLogoMark size={16} cdColor={t.bg === SG.cream ? SG.royal : SG.peri} bangColor={SG.orange} footColor={t.bg === SG.cream ? SG.ink : SG.cream} />
           <div>
             <div style={{ width: 18, height: 2, background: SG.orange, marginBottom: 4 }} />
             <div style={{ fontFamily: SG.sans, fontWeight: 800, fontSize: 13, color: t.fg, lineHeight: 1, letterSpacing: '-0.02em' }}>{t.t}</div>
@@ -146,8 +146,7 @@ function HubPreviewGuideline() {
         MONTSERRAT · PRETENDARD · MONO
       </div>
       <div style={{ display: 'flex', gap: 6, marginTop: 2 }}>
-        <SGLogoMark size={28} cdColor={SG.cream} bangColor={SG.orange} footColor={SG.ink} />
-        <SGLogoMark size={28} cdColor={SG.royal} bangColor={SG.orange} footColor={SG.cream} />
+        <SGLogoMark size={28} cdColor={SG.peri} bangColor={SG.orange} footColor={SG.cream} />
       </div>
     </div>
   );
@@ -376,11 +375,10 @@ function HubBrandEssentials() {
         {/* Logo trio */}
         <div style={{ padding: '28px 28px', background: '#FFFFFF', border: `1px solid ${SG.creamDk}`, borderRadius: 18 }}>
           <div style={{ fontFamily: SG.mono, fontSize: 11, color: SG.orange, letterSpacing: '0.24em', fontWeight: 700 }}>LOGO · Sd!</div>
-          <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+          <div style={{ marginTop: 18, display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {[
               { bg: SG.cream, cd: SG.royal, foot: SG.ink,   label: '기본형' },
-              { bg: SG.royal, cd: SG.cream, foot: SG.ink,   label: '반전형' },
-              { bg: SG.ink,   cd: SG.royal, foot: SG.cream, label: '다크형' },
+              { bg: SG.royal, cd: SG.peri,  foot: SG.cream, label: '반전형' },
             ].map((v, i) => (
               <div key={i} style={{ background: v.bg, aspectRatio: '1/1', borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', border: v.bg === SG.cream ? `1px solid ${SG.creamDk}` : 'none', position: 'relative' }}>
                 <SGLogoMark size={56} cdColor={v.cd} bangColor={SG.orange} footColor={v.foot} />
@@ -389,7 +387,7 @@ function HubBrandEssentials() {
             ))}
           </div>
           <div style={{ marginTop: 14, fontFamily: SG.kr, fontSize: 13, color: SG.inkSoft, lineHeight: 1.55 }}>
-            S(설) · d(디) · !(스템 + 닷)으로 구성된 레터마크. 세 가지 컬러 조합으로만 사용.
+            S(설) · d(디) · !(스템 + 닷)으로 구성된 레터마크. 두 가지 컬러 조합(기본형 · 반전형)으로만 사용.
           </div>
         </div>
 

@@ -1,38 +1,76 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>설디그래픽스 · Instagram Templates</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-
-  <style>
-    html, body, #root { margin: 0; padding: 0; height: 100%; background: #ece8e0; }
-    body { font-family: 'Pretendard Variable', Pretendard, 'Montserrat', system-ui, sans-serif; color: #1a1a1a; }
-    * { box-sizing: border-box; }
-  </style>
-
-  <!-- React + Babel (pinned, do not change) -->
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설디그래픽스 · Design System</title>
+<meta name="description" content="설디그래픽스 브랜드 가이드 · 디자인 토큰 · 컴포넌트 · 덱 템플릿">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 </head>
 <body>
-  <div id="root"></div>
+<header data-top></header>
 
-  <!-- Order matters: brand primitives → card libs → starters → app -->
-  <script type="text/babel" src="brand.jsx"></script>
-  <script type="text/babel" src="cards-portfolio.jsx"></script>
-  <script type="text/babel" src="cards-insight.jsx"></script>
-  <script type="text/babel" src="cards-mood.jsx"></script>
-  <script type="text/babel" src="design-canvas.jsx"></script>
-  <script type="text/babel" src="tweaks-panel.jsx"></script>
-  <script type="text/babel" src="app.jsx"></script>
-  <script src="nav.js"></script>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">SEOLDI GRAPHICS · DESIGN SYSTEM <b>v2.0</b></p>
+    <h1 class="display">Design meets<br>Development.</h1>
+    <p class="lead">기획부터 구현까지, 설디그래픽스가 잇습니다.<br>브랜드·웹·발표 자료가 같은 규칙을 쓰도록 한 곳에 모았습니다.</p>
+  </section>
+
+  <section class="sec">
+    <div class="g4">
+      <a class="card" href="guide.html">
+        <p class="cap">01 · GUIDE</p>
+        <h2 class="h3">브랜드 가이드</h2>
+        <p class="body">로고 2종, 여백과 최소 크기, 색 쓰는 법, 글꼴 역할, 슬로건과 말투.</p>
+        <p class="go">열기 <span class="hot">→</span></p>
+      </a>
+      <a class="card" href="tokens.html">
+        <p class="cap">02 · TOKENS</p>
+        <h2 class="h3">디자인 토큰</h2>
+        <p class="body">원시 색과 역할 토큰(다크·라이트), 글자 크기 6단계, 간격 4단계, 덱 격자.</p>
+        <p class="go">열기 <span class="hot">→</span></p>
+      </a>
+      <a class="card" href="components.html">
+        <p class="cap">03 · COMPONENTS</p>
+        <h2 class="h3">컴포넌트</h2>
+        <p class="body">버튼·배지·카드·코드 블록·머리줄. 역할 토큰만 써서 모드가 바뀌어도 그대로 동작합니다.</p>
+        <p class="go">열기 <span class="hot">→</span></p>
+      </a>
+      <a class="card soon" href="decks.html">
+        <p class="cap">04 · DECKS</p>
+        <h2 class="h3">슬라이드 덱 템플릿</h2>
+        <p class="body">정리된 덱 템플릿이 들어올 자리입니다. 첫 후보는 AX 사례 덱(2026-12-09).</p>
+        <p class="go">준비 중</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="head">
+      <div>
+        <p class="kicker">이번 판에서 바뀐 것</p>
+        <h2 class="h2">AX 작업에서 확정한 규칙을 원본으로 올렸습니다.</h2>
+      </div>
+      <p class="body" style="margin:0">값의 원본은 <code>brand-tokens.css</code> 하나입니다. 이 사이트와 덱·영상은 그 사본을 씁니다.</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>항목</th><th>지금 규칙</th><th>전 판(v1.0)</th></tr></thead>
+      <tbody>
+        <tr><td>글꼴</td><td>한글 제목 Paperlogy · 라틴·숫자 Montserrat · 본문 Pretendard · 코드 D2Coding 1.4.0</td><td>Montserrat · Pretendard · JetBrains Mono</td></tr>
+        <tr><td>모드</td><td>다크가 기본, 라이트는 선택(공공기관·문서·인쇄)</td><td>크림 배경 한 가지</td></tr>
+        <tr><td>오렌지</td><td>글자·선 강조만. 면 채우기 금지(로고 !는 예외)</td><td>!·CTA·강조 라인</td></tr>
+        <tr><td>로고</td><td>2종(기본형·반전형 Peri S) · 최소 가로 32px / 10mm · 여백 높이의 25%</td><td>3종 · 최소 16px · 여백 ! 점 1개</td></tr>
+        <tr><td>간격</td><td>8 / 24 / 48 / 96 · 덱 머리줄·바닥줄 48 · 본문 좌우 144</td><td>정한 단계 없음</td></tr>
+        <tr><td>글자 크기</td><td>96 / 64 / 40 / 24 / 16 / 12 (+코드 14)</td><td>96 / 64 / 40 / 24 / 16 / 12</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer data-foot></footer>
 </body>
 </html>

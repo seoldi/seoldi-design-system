@@ -82,29 +82,22 @@ function GLLogoSystem() {
       notes: ['SNS 메인', '명함 앞면', '웹 헤더'],
     },
     {
-      name: '반전형',  en: 'Blue Base',
-      bg: SG.royal,    cd: SG.cream, foot: SG.ink,   bang: SG.orange,
+      name: '반전형',  en: 'Blue · Dark Base',
+      bg: SG.royal,    cd: SG.peri,  foot: SG.cream,   bang: SG.orange,
       labelColor: SG.peri, badgeBg: SG.orange, badgeFg: SG.cream,
-      use: 'SNS 강조 카드 · 명함 뒷면 · 캠페인 비주얼',
-      notes: ['SNS 강조', '명함 뒷면', '캠페인'],
-    },
-    {
-      name: '다크형',  en: 'Dark Base',
-      bg: SG.ink,      cd: SG.royal, foot: SG.cream, bang: SG.orange,
-      labelColor: SG.peri, badgeBg: SG.inkSoft, badgeFg: SG.peri,
-      use: '다크 콘텐츠 · 굿즈 · 케이스 스터디 표지',
-      notes: ['다크 콘텐츠', '굿즈', '케이스 스터디'],
+      use: 'Royal · Ink 배경 공용 — SNS 강조 카드 · 명함 뒷면 · 다크 콘텐츠 · 케이스 스터디 표지',
+      notes: ['SNS 강조', '명함 뒷면', '다크 콘텐츠', '케이스 스터디'],
     },
   ];
   return (
     <GLSection id="logo" eyebrow="01 · LOGO SYSTEM" bg={SG.cream}>
       <div style={{ display: 'grid', gridTemplateColumns: '5fr 7fr', gap: 64, alignItems: 'baseline', marginBottom: 64 }}>
         <h2 style={{ margin: 0, fontFamily: SG.sans, fontWeight: 800, fontSize: 68, lineHeight: 0.96, color: SG.royal, letterSpacing: '-0.02em' }}>
-          The Sd! mark, three ways.
+          The Sd! mark, two ways.
         </h2>
         <div style={{ fontFamily: SG.kr, fontSize: 19, color: SG.inkSoft, lineHeight: 1.6, maxWidth: 560 }}>
           <p style={{ margin: 0 }}>
-            <b>Sd!</b> 레터마크는 세 가지 색 조합으로만 사용합니다. 어떤 배경에 올라가는지에 따라 변형이 결정되며,
+            <b>Sd!</b> 레터마크는 두 가지 색 조합으로만 사용합니다. 밝은 배경엔 기본형, Royal·Ink 배경엔 반전형 하나를 쓰며,
             그 외의 컬러 조합은 허용하지 않습니다.
           </p>
           <p style={{ margin: '14px 0 0', opacity: 0.7 }}>
@@ -115,10 +108,10 @@ function GLLogoSystem() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 32 }}>
         {variants.map((v) => (
           <div key={v.name} style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <div style={{ position: 'relative', background: v.bg, aspectRatio: '4 / 5', borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', border: v.bg === SG.cream ? `1px solid ${SG.creamDk}` : 'none' }}>
+            <div style={{ position: 'relative', background: v.bg, aspectRatio: '5 / 4', borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', border: v.bg === SG.cream ? `1px solid ${SG.creamDk}` : 'none' }}>
               <div style={{ position: 'absolute', top: 22, left: 22, padding: '6px 14px', background: v.badgeBg, color: v.badgeFg, fontFamily: SG.sans, fontWeight: 700, fontSize: 13, letterSpacing: '0.16em', borderRadius: 999 }}>
                 {v.name.toUpperCase()}
               </div>
@@ -507,12 +500,12 @@ function GLApplication() {
           <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, background: SG.creamDk, padding: 6, borderRadius: 12 }}>
             {/* row 1: portfolio cream / insight blue / mood blue */}
             <FeedTile bg={SG.cream}><MiniLogo cd={SG.royal} foot={SG.ink} bang={SG.orange} /><MiniTag>CASE</MiniTag></FeedTile>
-            <FeedTile bg={SG.royal}><MiniLogo cd={SG.cream} foot={SG.ink} bang={SG.orange} /><MiniHead color={SG.cream}>03 TIPS</MiniHead></FeedTile>
-            <FeedTile bg={SG.royal}><MiniLogo cd={SG.cream} foot={SG.ink} bang={SG.orange} /><MiniHead color={SG.peri} small>"yes."</MiniHead></FeedTile>
+            <FeedTile bg={SG.royal}><MiniLogo cd={SG.peri} foot={SG.cream} bang={SG.orange} /><MiniHead color={SG.cream}>03 TIPS</MiniHead></FeedTile>
+            <FeedTile bg={SG.royal}><MiniLogo cd={SG.peri} foot={SG.cream} bang={SG.orange} /><MiniHead color={SG.peri} small>"yes."</MiniHead></FeedTile>
             {/* row 2: dark / cream / blue */}
-            <FeedTile bg={SG.ink}><MiniLogo cd={SG.royal} foot={SG.cream} bang={SG.orange} /><MiniHead color={SG.cream}>NIGHT</MiniHead></FeedTile>
+            <FeedTile bg={SG.ink}><MiniLogo cd={SG.peri} foot={SG.cream} bang={SG.orange} /><MiniHead color={SG.cream}>NIGHT</MiniHead></FeedTile>
             <FeedTile bg={SG.cream}><MiniHead color={SG.royal}>D × D</MiniHead><MiniSub color={SG.inkSoft}>MANIFESTO</MiniSub></FeedTile>
-            <FeedTile bg={SG.royal}><MiniLogo cd={SG.cream} foot={SG.ink} bang={SG.orange} /><MiniTag dark>WEB</MiniTag></FeedTile>
+            <FeedTile bg={SG.royal}><MiniLogo cd={SG.peri} foot={SG.cream} bang={SG.orange} /><MiniTag dark>WEB</MiniTag></FeedTile>
             {/* row 3 */}
             <FeedTile bg={SG.cream}><MiniLogo cd={SG.royal} foot={SG.ink} bang={SG.orange} /><MiniTag>BRAND</MiniTag></FeedTile>
             <FeedTile bg={SG.ink}><MiniHead color={SG.orange} small>// code</MiniHead></FeedTile>
@@ -548,7 +541,7 @@ function GLApplication() {
             </div>
             {/* back */}
             <div style={{ position: 'relative', aspectRatio: '90 / 54', background: SG.royal, borderRadius: 10, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <SGLogoMark size={140} cdColor={SG.cream} bangColor={SG.orange} footColor={SG.ink} />
+              <SGLogoMark size={140} cdColor={SG.peri} bangColor={SG.orange} footColor={SG.cream} />
               <div style={{ position: 'absolute', bottom: 16, left: 22, right: 22, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ fontFamily: SG.mono, fontSize: 9, color: SG.peri, letterSpacing: '0.22em', opacity: 0.85 }}>FRONT ↔ BACK · 명함 시스템</div>
                 <div style={{ fontFamily: SG.sans, fontWeight: 700, fontSize: 12, color: SG.cream, letterSpacing: '0.06em' }}>Sd!</div>
@@ -597,7 +590,7 @@ function GLDont() {
         Don't ruin the mark.
       </h2>
       <div style={{ marginTop: 12, fontFamily: SG.kr, fontSize: 17, color: SG.inkSoft, maxWidth: 720, lineHeight: 1.6 }}>
-        지정된 3종(기본 · 반전 · 다크)을 벗어난 사용은 모두 금지합니다.
+        지정된 2종(기본 · 반전)을 벗어난 사용은 모두 금지합니다.
       </div>
 
       <div style={{ marginTop: 36, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>

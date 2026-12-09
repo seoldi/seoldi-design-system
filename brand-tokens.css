@@ -1,73 +1,115 @@
 /* =============================================================
-   SEOLDI GRAPHICS — Brand Design Tokens v1.0 (2025.05)
-   사용법: HTML <link rel="stylesheet" href="brand-tokens.css">
+   SEOLDI GRAPHICS — Brand Design Tokens v2.0 (2026-12-10)
+   사용법: <link rel="stylesheet" href="brand-tokens.css">
           또는 프로젝트 CSS 상단에 @import 후 var(--sg-*) 사용
+
+   v2 변경 (AX 작업에서 확정한 규칙 반영)
+   - 글꼴: 한글 제목 Paperlogy · 라틴/숫자 Montserrat · 본문 Pretendard · 코드 D2Coding 1.4.0
+           JetBrains Mono 폐기. 고정폭(모노) 글꼴은 코드에만.
+   - 색: 원시 팔레트 + 역할 토큰 2단. 다크가 기본(:root), 라이트는 [data-theme="light"].
+         컴포넌트는 역할 토큰만 쓴다.
+   - 오렌지: 글자·선 강조 전용. 면(배경) 채우기 금지. 로고의 !는 그래픽이라 예외.
+   - 로고: 2종(기본형·반전형). 최소 가로 32px(화면) / 10mm(인쇄). 여백 로고 높이의 25%.
+   - 간격: 8 / 24 / 48 / 96 네 단계. 덱·영상(1920×1080)은 머리줄·바닥줄 위아래 48, 본문 좌우 144.
+   v1 이름(--sg-font-en, --sg-text-* 등)은 아래에서 v2 값으로 이어 준다.
    ============================================================= */
 
 :root {
 
-  /* ── Colors ────────────────────────────────────────────── */
-  --sg-royal:     #0D21A5;   /* Primary — 주 배경, 강조 영역, 로고 S */
-  --sg-royal-dk:  #091676;   /* 블루 배경 위 중첩 박스용 */
-  --sg-cream:     #F5F0E8;   /* Base — 기본 배경, 반전 텍스트 */
-  --sg-cream-dk:  #E8E0D2;   /* 크림 배경 구분선/테두리 */
-  --sg-orange:    #F97316;   /* Accent — !, CTA, 강조 라인 전용 (배경 금지) */
-  --sg-peri:      #B9C7F8;   /* Periwinkle — 블루 위 서브 텍스트 */
-  --sg-ink:       #1A1A1A;   /* Ink Black — 다크 베이스, 본문 */
-  --sg-ink-soft:  #2A2A2A;   /* 인크 배경 위 중첩 박스용 */
-  --sg-white:     #FFFFFF;   /* UI 카드, 인쇄용 */
+  /* ── 1. 원시 팔레트 (모드와 무관, 고정) ──────────────────── */
+  --sg-royal:     #0D21A5;   /* Primary — 로고 S(기본형), 강조 면 */
+  --sg-royal-hi:  #3346D6;   /* 다크에서 채우기용 Royal (흰 글자 7.0:1) */
+  --sg-royal-lt:  #8B96F2;   /* 다크에서 글자용 Royal (Night 위 7.2:1) */
+  --sg-cream:     #F5F0E8;   /* 라이트 배경 · 다크 글자 · 반전형 d */
+  --sg-cream-dk:  #E8E0D2;   /* 라이트 구분선 */
+  --sg-peri:      #B9C7F8;   /* 반전형 로고 S · 어두운 면 위 보조 글자 */
+  --sg-orange:    #F97316;   /* 강조 글자·선(다크) · 로고 ! — 면 채우기 금지 */
+  --sg-orange-dk: #C2410C;   /* 라이트에서 오렌지 글자 (Cream 위 4.56:1) */
+  --sg-ink:       #1A1A1A;   /* 라이트 본문 · 기본형 d */
+  --sg-ink-soft:  #2A2A2A;   /* 다크 구분선 */
+  --sg-night:     #0D0D0F;   /* 다크 배경 (AX 덱·영상과 같은 값) */
+  --sg-night-up:  #16161A;   /* 다크 표면(카드) */
+  --sg-white:     #FFFFFF;
 
-  /* ── Color Usage Ratio (참고 — 비율 가이드) ─────────────
-     Royal Blue  60%  — 주 배경, 강조 영역
-     Cream       25%  — 베이스 배경
-     Orange      15%  — 포인트 전용
-  ──────────────────────────────────────────────────────── */
+  /* ── 2. 역할 토큰 — 다크(기본) ─────────────────────────── */
+  --sg-bg:          var(--sg-night);
+  --sg-surface:     var(--sg-night-up);
+  --sg-line:        var(--sg-ink-soft);
+  --sg-text:        var(--sg-cream);      /* 17.1:1 */
+  --sg-text-mute:   #9A9A9A;              /* 6.9:1 */
+  --sg-accent:      var(--sg-royal-lt);   /* 링크·강조 글자 7.2:1 */
+  --sg-accent-fill: var(--sg-royal-hi);   /* 버튼·배지 면 */
+  --sg-on-accent:   var(--sg-white);
+  --sg-hot:         var(--sg-orange);     /* 오렌지 글자·선 6.9:1 */
+  --sg-logo-s:      var(--sg-peri);       /* 반전형 */
+  --sg-logo-d:      var(--sg-cream);
 
-  /* ── Typography ─────────────────────────────────────────── */
-  --sg-font-en:   'Montserrat', 'Pretendard Variable', Pretendard, sans-serif;
-  --sg-font-kr:   'Pretendard Variable', Pretendard, 'Montserrat', sans-serif;
-  --sg-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* ── 3. 글꼴 ─────────────────────────────────────────────── */
+  --sg-font-title: 'Paperlogy', 'Montserrat', 'Pretendard Variable', Pretendard, sans-serif;  /* 한글 제목 (영문 섞이면 Paperlogy → Montserrat) */
+  --sg-font-latin: 'Montserrat', 'Paperlogy', 'Pretendard Variable', sans-serif;              /* 영문 킥커·라틴 제목·큰 숫자 */
+  --sg-font-body:  'Pretendard Variable', Pretendard, system-ui, sans-serif;                  /* 본문 */
+  --sg-font-code:  'D2Coding', ui-monospace, SFMono-Regular, Menlo, monospace;                /* 코드만 */
 
-  /* ── Type Scale (Montserrat 기준) ────────────────────────── */
-  --sg-text-display: 96px;   /* 카드 헤드라인, 슬로건 · fw 800 */
-  --sg-text-h1:      64px;   /* 섹션 제목 · fw 800 */
-  --sg-text-h2:      40px;   /* 서브섹션 · fw 700 */
-  --sg-text-body-l:  24px;   /* 리드 본문 · fw 600 */
-  --sg-text-body:    16px;   /* 기본 본문 · fw 400 */
-  --sg-text-caption: 12px;   /* 메타, 라벨 · fw 600 */
+  /* ── 4. 글자 크기 — 6단계 밖으로 나가지 않는다 (코드 14만 예외) ── */
+  --sg-text-display: 96px;   /* Paperlogy 700 · 행간 1.05 · 자간 -0.03em  (모바일 44) */
+  --sg-text-h1:      64px;   /* Paperlogy 700 · 1.10 · -0.025em          (모바일 34) */
+  --sg-text-h2:      40px;   /* Paperlogy 600 · 1.20 · -0.02em           (모바일 26) */
+  --sg-text-h3:      24px;   /* Paperlogy 600 · 1.40 · -0.01em           (모바일 20) */
+  --sg-text-body:    16px;   /* Pretendard 400/600 · 1.70 · -0.01em */
+  --sg-text-caption: 12px;   /* Pretendard 500 · 1.50 · +0.01em          (모바일 13) */
+  --sg-text-code:    14px;   /* D2Coding 400 · 1.60 · 0 — 유일한 예외 */
 
-  /* ── Logo Sizes ──────────────────────────────────────────── */
-  --sg-logo-web:  40px;      /* 웹 헤더 최소 */
-  --sg-logo-ui:   24px;      /* UI 컴포넌트 */
-  --sg-logo-min:  16px;      /* 디지털 절대 최소 */
-  /* 인쇄물 최소 폭: 10mm */
+  /* ── 5. 간격 — 네 단계만 ─────────────────────────────────── */
+  --sg-space-1:  8px;
+  --sg-space-2: 24px;
+  --sg-space-3: 48px;
+  --sg-space-4: 96px;
 
-  /* ── Breakpoints ─────────────────────────────────────────── */
+  /* 덱·영상 (1920×1080 기준) */
+  --sg-deck-margin: 144px;   /* 본문 좌우 = 24 × 6 */
+  --sg-deck-bar:     48px;   /* 머리줄·바닥줄 위아래 끝 */
+  --sg-deck-rule:    88px;   /* 가는 선 위치 */
+
+  /* ── 6. 로고 ─────────────────────────────────────────────── */
+  --sg-logo-min:   32px;     /* 화면 최소 가로 (인쇄 10mm) — v1의 16px/40px 폐기 */
+  --sg-logo-clear: 0.25;     /* 사방 여백 = 로고 높이 × 0.25 */
+
+  /* ── 7. 브레이크포인트 ───────────────────────────────────── */
   --sg-bp-tablet: 1200px;
   --sg-bp-mobile:  768px;
 
-  /* ── SNS Card Ratio ──────────────────────────────────────── */
-  /* 4:5 = 1080 × 1350px */
+  /* ── v1 이름 호환 (새 코드에서는 쓰지 않는다) ─────────────── */
+  --sg-font-en:   var(--sg-font-latin);
+  --sg-font-kr:   var(--sg-font-body);
+  --sg-font-mono: var(--sg-font-code);
+  --sg-text-body-l: var(--sg-text-h3);
+  --sg-logo-web:  var(--sg-logo-min);
+  --sg-logo-ui:   var(--sg-logo-min);
 }
 
-/* ── Utility Classes ─────────────────────────────────────── */
-
-/* 배경 */
-.sg-bg-royal  { background-color: var(--sg-royal); }
-.sg-bg-cream  { background-color: var(--sg-cream); }
-.sg-bg-ink    { background-color: var(--sg-ink); }
-
-/* 텍스트 */
-.sg-text-royal  { color: var(--sg-royal); }
-.sg-text-cream  { color: var(--sg-cream); }
-.sg-text-orange { color: var(--sg-orange); }
-.sg-text-peri   { color: var(--sg-peri); }
-.sg-text-ink    { color: var(--sg-ink); }
-
-/* 오렌지 액센트 라인 (포인트 라인 공통 패턴) */
-.sg-accent-line {
-  display: block;
-  width: 56px;
-  height: 4px;
-  background-color: var(--sg-orange);
+/* ── 역할 토큰 — 라이트 (공공기관·문서·인쇄용 선택 모드) ───── */
+[data-theme="light"] {
+  --sg-bg:          var(--sg-cream);
+  --sg-surface:     var(--sg-white);
+  --sg-line:        var(--sg-cream-dk);
+  --sg-text:        var(--sg-ink);        /* 15.3:1 */
+  --sg-text-mute:   #666666;              /* 5.1:1 */
+  --sg-accent:      var(--sg-royal);      /* 10.4:1 */
+  --sg-accent-fill: var(--sg-royal);
+  --sg-on-accent:   var(--sg-white);
+  --sg-hot:         var(--sg-orange-dk);  /* 4.56:1 */
+  --sg-logo-s:      var(--sg-royal);      /* 기본형 */
+  --sg-logo-d:      var(--sg-ink);
 }
+
+/* ── 글꼴 파일 (경로는 이 파일 기준: source/fonts/) ───────── */
+/* Pretendard는 CDN(jsdelivr orioncactus/pretendard v1.3.9) */
+@font-face { font-family: 'Paperlogy'; font-weight: 400; font-display: swap; src: local('Paperlogy Regular'), url('source/fonts/Paperlogy-4Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 600; font-display: swap; src: local('Paperlogy SemiBold'), url('source/fonts/Paperlogy-6SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 700; font-display: swap; src: local('Paperlogy Bold'), url('source/fonts/Paperlogy-7Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-weight: 100 900; font-display: swap; src: url('source/fonts/Montserrat-Variable.woff2') format('woff2'); }
+@font-face { font-family: 'D2Coding'; font-weight: 400; font-display: swap; src: local('D2Coding'), url('source/fonts/D2Coding-1.4.0-latin.woff2') format('woff2'); }
+
+/* ── 유틸리티 ────────────────────────────────────────────── */
+.sg-text-hot    { color: var(--sg-hot); }
+.sg-accent-line { display: block; width: 48px; height: 2px; background-color: var(--sg-hot); }  /* 선은 허용, 면은 금지 */

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설디그래픽스 · 브랜드 가이드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
+<style>
+  .clear-demo { display: grid; place-items: center; padding: var(--sg-space-3); background: #F5F0E8; border-radius: 16px; }
+  .clear-box { position: relative; padding: 44.6px; outline: 1px dashed #C2410C; }   /* 로고 가로 240 → 높이 178.5 × 0.25 = 44.6 */
+  .clear-box .sd-mark { width: 240px; outline: 1px solid rgba(13,33,165,.25); }
+  .clear-box i { position: absolute; font: 600 12px/1 var(--sg-font-latin); color: #C2410C; font-style: normal; }
+  .sizes { display: flex; align-items: flex-end; gap: var(--sg-space-3); padding: var(--sg-space-3); background: #0D0D0F; border-radius: 16px; }
+  .sizes figure { margin: 0; display: grid; gap: var(--sg-space-1); justify-items: start; }
+  .sizes figcaption { font: 500 12px/1.5 var(--sg-font-body); color: #9A9A9A; }
+  .sizes .bad { opacity: .35; }
+  .type-row { display: grid; grid-template-columns: 240px 1fr; gap: var(--sg-space-3); padding: var(--sg-space-3) 0; border-bottom: 1px solid var(--sg-line); align-items: baseline; }
+  .pal .face { aspect-ratio: 16 / 9; }
+  @media (max-width: 768px) {
+    .type-row { grid-template-columns: 1fr; gap: var(--sg-space-1); }
+    .sizes { flex-wrap: wrap; gap: var(--sg-space-2); padding: var(--sg-space-2); }
+    .clear-demo { padding: var(--sg-space-2); }
+    .clear-box { padding: 29.7px; }              /* 160 → 높이 119 × 0.25 */
+    .clear-box .sd-mark { width: 160px; }
+  }
+</style>
+</head>
+<body>
+<header data-top></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">01 · BRAND GUIDE</p>
+    <h1 class="h1">브랜드 가이드</h1>
+    <p class="lead">로고·색·글꼴·말투를 어디에 어떻게 쓰는지 정한 문서입니다. 값은 <a href="tokens.html">디자인 토큰</a>에 있습니다.</p>
+  </section>
+
+  <!-- 로고 -->
+  <section class="sec" id="logo">
+    <div class="head">
+      <div><p class="kicker">LOGO SYSTEM</p><h2 class="h2">Sd! 마크는 두 가지만 씁니다.</h2></div>
+      <p class="body" style="margin:0">S(설) · d(디) · !(스템과 점). 밝은 배경에는 <strong>기본형</strong>, 어두운 배경(Royal·Ink·Night)에는 <strong>반전형</strong> 하나를 씁니다. 옛 "다크형"은 반전형으로 합쳤습니다(2026-12-08).</p>
+    </div>
+    <div class="g2">
+      <div class="swatch">
+        <div class="face f-cream"><span class="tag">BASE</span><span class="sd-mark" data-v="base"></span></div>
+        <div class="meta"><h3 class="h3">기본형</h3><p class="cap">Royal S #0D21A5 · Ink d #1A1A1A · Orange ! — Cream·흰 배경</p></div>
+      </div>
+      <div class="swatch">
+        <div class="face f-royal"><span class="tag">REVERSE</span><span class="sd-mark" data-v="reverse"></span></div>
+        <div class="meta"><h3 class="h3">반전형</h3><p class="cap">Peri S #B9C7F8 · Cream d #F5F0E8 · Orange ! — Royal·Ink·Night 배경 공용</p></div>
+      </div>
+    </div>
+    <div class="g3" style="margin-top: var(--sg-space-2)">
+      <div class="swatch"><div class="face f-night" style="aspect-ratio:16/9"><span class="tag">ON NIGHT</span><span class="sd-mark" data-v="reverse" style="width:96px"></span></div></div>
+      <div class="swatch"><div class="face f-ink" style="aspect-ratio:16/9"><span class="tag">ON INK</span><span class="sd-mark" data-v="reverse" style="width:96px"></span></div></div>
+      <div class="swatch"><div class="face" style="aspect-ratio:16/9;background:#fff"><span class="tag" style="color:#666">ON WHITE</span><span class="sd-mark" data-v="base" style="width:96px"></span></div></div>
+    </div>
+  </section>
+
+  <!-- 여백·최소 크기 -->
+  <section class="sec" id="space">
+    <div class="head">
+      <div><p class="kicker">CLEAR SPACE · MINIMUM SIZE</p><h2 class="h2">여백은 높이의 25%, 최소 가로 32px.</h2></div>
+      <p class="body" style="margin:0">사방 여백은 <strong>로고 높이의 25%</strong>입니다. 획 두께(가로의 14.6%)로 치면 약 1.25개입니다. 최소 크기는 화면 <strong>가로 32px</strong>, 인쇄 <strong>10mm</strong>. 전 판의 16px·40px 기준은 폐기했습니다.</p>
+    </div>
+    <div class="g2">
+      <div class="clear-demo">
+        <div class="clear-box">
+          <i style="top:16px;left:50%;transform:translateX(-50%)">25%</i>
+          <i style="left:8px;top:50%;transform:translateY(-50%)">25%</i>
+          <span class="sd-mark" data-v="base"></span>
+        </div>
+      </div>
+      <div class="sizes">
+        <figure><span class="sd-mark" data-v="reverse" style="width:96px"></span><figcaption>96px · 머리글</figcaption></figure>
+        <figure><span class="sd-mark" data-v="reverse" style="width:48px"></span><figcaption>48px</figcaption></figure>
+        <figure><span class="sd-mark" data-v="reverse" style="width:32px"></span><figcaption>32px · 최소</figcaption></figure>
+        <figure class="bad"><span class="sd-mark" data-v="reverse" style="width:24px"></span><figcaption><span style="color:#F97316">24px · 금지</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 색 -->
+  <section class="sec" id="color">
+    <div class="head">
+      <div><p class="kicker">COLOR</p><h2 class="h2">다크가 기본, 오렌지는 글자와 선에만.</h2></div>
+      <p class="body" style="margin:0">기본 화면은 Night 배경의 다크입니다. 공공기관·문서·인쇄는 라이트(Cream)로 바꿉니다. 오렌지는 <strong>강조 글자·선</strong>에만 쓰고 <strong>면을 채우지 않습니다</strong>(로고의 !는 그래픽이라 예외).</p>
+    </div>
+    <div class="g4 pal">
+      <div class="swatch"><div class="face f-night"></div><div class="meta"><b>Night</b> <span class="cap num">#0D0D0F</span><p class="cap">다크 배경(기본)</p></div></div>
+      <div class="swatch"><div class="face f-royal"></div><div class="meta"><b>Royal</b> <span class="cap num">#0D21A5</span><p class="cap">로고 S · 강조 면</p></div></div>
+      <div class="swatch"><div class="face f-cream"></div><div class="meta"><b>Cream</b> <span class="cap num">#F5F0E8</span><p class="cap">라이트 배경 · 다크 글자</p></div></div>
+      <div class="swatch"><div class="face" style="background:#B9C7F8"></div><div class="meta"><b>Peri</b> <span class="cap num">#B9C7F8</span><p class="cap">반전형 S · 보조 글자</p></div></div>
+    </div>
+    <div class="g2" style="margin-top: var(--sg-space-2)">
+      <div class="card">
+        <p class="cap"><span class="ok">허용</span> 오렌지 = 글자 · 선</p>
+        <hr class="rule-hot">
+        <p class="h3">숫자 하나를 <span class="hot">강조</span>합니다.</p>
+        <p class="body">다크 #F97316(6.9:1) · 라이트 #C2410C(4.56:1). 한 화면에 한두 곳만.</p>
+      </div>
+      <div class="card">
+        <p class="cap"><span class="no">금지</span> 오렌지 면</p>
+        <div style="margin-top:var(--sg-space-2);height:96px;border-radius:8px;border:1px dashed var(--sg-hot);display:grid;place-items:center" class="cap">오렌지 배경·버튼 면·배지 면 — 쓰지 않음</div>
+        <p class="body">버튼과 배지 면은 Royal 계열(<code>--sg-accent-fill</code>)을 씁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 글꼴 -->
+  <section class="sec" id="type">
+    <div class="head">
+      <div><p class="kicker">TYPOGRAPHY</p><h2 class="h2">글꼴은 역할로 나눕니다.</h2></div>
+      <p class="body" style="margin:0">JetBrains Mono는 폐기했습니다. 고정폭 글꼴은 <strong>코드에만</strong> 씁니다. 라벨·태그·숫자에는 쓰지 않습니다. 한 제목 안에 영문이 섞이면 Paperlogy → Montserrat 순으로 넘어갑니다.</p>
+    </div>
+    <div class="type-row"><div><p class="cap">한글 제목</p><b>Paperlogy</b> <span class="cap">600 · 700</span></div><p class="h1">기획부터 구현까지</p></div>
+    <div class="type-row"><div><p class="cap">라틴 · 숫자 · 킥커</p><b>Montserrat</b> <span class="cap">500 · 600 · 700</span></div><p class="h1" style="font-family:var(--sg-font-latin)">Design meets 2026</p></div>
+    <div class="type-row"><div><p class="cap">본문</p><b>Pretendard</b> <span class="cap">400 · 600</span></div><p style="margin:0;max-width:640px">설디그래픽스는 기획·디자인·퍼블리싱을 한 사람이 끝까지 책임지는 1인 웹스튜디오입니다. 본문은 16px, 행간 1.7을 씁니다.</p></div>
+    <div class="type-row"><div><p class="cap">코드만</p><b>D2Coding 1.4.0</b> <span class="cap">400 · 14px 고정</span></div><pre class="code" style="margin:0">.title { font: 700 var(--sg-text-h1)/1.1 var(--sg-font-title); }</pre></div>
+  </section>
+
+  <!-- 슬로건·말투 -->
+  <section class="sec" id="voice">
+    <div class="head">
+      <div><p class="kicker">SLOGAN · VOICE</p><h2 class="h1" style="font-family:var(--sg-font-latin)">Design meets Development.</h2></div>
+      <p class="lead" style="margin:0">기획부터 구현까지, 설디그래픽스가 잇습니다. <span class="cap">단축 표기 D × D</span></p>
+    </div>
+    <div class="g4">
+      <div class="card tight"><p class="cap">01</p><h3 class="h3">명확한</h3><p class="body">한 문장에 한 가지만.</p></div>
+      <div class="card tight"><p class="cap">02</p><h3 class="h3">담백한</h3><p class="body">꾸밈말보다 사실과 숫자.</p></div>
+      <div class="card tight"><p class="cap">03</p><h3 class="h3">기술적</h3><p class="body">기술자의 말투, 디자이너의 감각.</p></div>
+      <div class="card tight"><p class="cap">04</p><h3 class="h3">담대한</h3><p class="body">기획~운영을 혼자 책임지는 태도.</p></div>
+    </div>
+    <p class="body">네 기둥: 바우하우스 + 디지털 · 10년 차 B2B 실전 · 1인 책임 · AI-Native.</p>
+  </section>
+
+  <!-- 금지 -->
+  <section class="sec" id="dont">
+    <div class="head">
+      <div><p class="kicker">DON'T</p><h2 class="h2">이렇게 쓰지 않습니다.</h2></div>
+      <p class="body" style="margin:0">지정된 2종(기본형·반전형)을 벗어난 사용은 모두 금지합니다.</p>
+    </div>
+    <div class="g4">
+      <div class="swatch dd"><div class="face f-cream"><span class="sd-mark" data-v="base"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">밝은 배경 + 기본형</span></div></div>
+      <div class="swatch dd"><div class="face f-cream"><span class="sd-mark" data-v="base" style="transform:scaleX(.6)"></span></div><div class="meta"><span class="no">금지</span><span class="cap">왜곡·늘림</span></div></div>
+      <div class="swatch dd"><div class="face f-cream"><span class="sd-mark" data-v="base" style="transform:rotate(-18deg)"></span></div><div class="meta"><span class="no">금지</span><span class="cap">회전</span></div></div>
+      <div class="swatch dd"><div class="face f-cream"><span class="sd-mark" data-v="base" style="filter:drop-shadow(0 8px 12px rgba(13,33,165,.5))"></span></div><div class="meta"><span class="no">금지</span><span class="cap">그림자·효과</span></div></div>
+      <div class="swatch dd"><div class="face f-royal"><span class="sd-mark" data-v="reverse"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">어두운 배경 + 반전형</span></div></div>
+      <div class="swatch dd"><div class="face f-royal"><span class="sd-mark" data-v="base"></span></div><div class="meta"><span class="no">금지</span><span class="cap">어두운 배경에 기본형</span></div></div>
+      <div class="swatch dd"><div class="face" style="background:#B9C7F8"><span class="sd-mark" data-v="reverse"></span></div><div class="meta"><span class="no">금지</span><span class="cap">저대비 배경</span></div></div>
+      <div class="swatch dd"><div class="face f-night"><span class="sd-mark" data-v="reverse" style="width:24px"></span></div><div class="meta"><span class="no">금지</span><span class="cap">가로 32px 미만</span></div></div>
+    </div>
+  </section>
+</main>
+
+<footer data-foot></footer>
+</body>
+</html>

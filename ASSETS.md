@@ -20,7 +20,7 @@
 | 파일 | 용도 | 규격 | 배경 | 언제 씀 | 날짜 |
 | --- | --- | --- | --- | --- | --- |
 | `logo/logo.svg` | Sd! 레터마크 **기본형** (S 로열 `#0D21A5` · d 꼬리 잉크 `#1A1A1A` · ! 오렌지) | SVG, viewBox 78×58 | Cream(밝은 배경) | 기본. 밝은 배경 전부. seoldi.com 헤더 `img/logo.svg`와 같은 파일 | 2026-12-08 |
-| `logo/logo-reverse.svg` | **반전형** (S·d 모두 Cream `#F5F0E8` · ! 오렌지). 구 `logo(dark).svg` | SVG, viewBox 78×58 | Royal · Ink | 어두운 배경 전부 — Royal·Ink 둘 다 이 파일 하나 | 2026-12-08 |
+| `logo/logo-reverse.svg` | **반전형** (S 연파랑 Peri `#B9C7F8` · d 꼬리 Cream `#F5F0E8` · ! 오렌지). 구 `logo(dark).svg`. **2026-12-09 S를 Cream → Peri로 변경**(기본형처럼 푸른 S, 어두운 배경에서 보이는 밝기) | SVG, viewBox 78×58 | Royal · Ink | 어두운 배경 전부 — Royal·Ink 둘 다 이 파일 하나 | 2026-12-09 |
 | `logo/20261208_logo_wordmark-seoldi-graphics_seoldi-com.svg` | 워드마크 "SEOLDI / GRAPHICS" | SVG, viewBox 380×131 | 밝은 배경 | seoldi.com 메인 표기 | 2026-12-08 |
 
 **허용 변형은 기본형·반전형 두 가지** (옛 "다크형" 이름은 "반전형"으로 통일, 2026-12-08). 금지 규칙은 CI(`~/.claude/rules/brand.md`)가 원본.
