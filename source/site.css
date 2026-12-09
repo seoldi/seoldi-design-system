@@ -50,7 +50,7 @@ code, pre, kbd { font-family: var(--sg-font-code); font-size: var(--sg-text-code
 .sec:first-of-type { border-top: 0; }
 
 .kicker { font: 600 var(--sg-text-caption)/1.5 var(--sg-font-latin); letter-spacing: 0.04em; color: var(--sg-text-mute); margin: 0 0 var(--sg-space-2); }
-.kicker b { color: var(--sg-hot); font-weight: 600; }
+.kicker b { color: var(--sg-text); font-weight: 600; }
 .display { font: 700 var(--sg-text-display)/1.05 var(--sg-font-title); letter-spacing: -0.03em; margin: 0; }
 .h1 { font: 700 var(--sg-text-h1)/1.1 var(--sg-font-title); letter-spacing: -0.025em; margin: 0; }
 .h2 { font: 600 var(--sg-text-h2)/1.2 var(--sg-font-title); letter-spacing: -0.02em; margin: 0; }
@@ -60,7 +60,7 @@ code, pre, kbd { font-family: var(--sg-font-code); font-size: var(--sg-text-code
 .body strong { color: var(--sg-text); font-weight: 600; }
 .cap { font: 500 var(--sg-text-caption)/1.5 var(--sg-font-body); letter-spacing: 0.01em; color: var(--sg-text-mute); }
 .num { font-variant-numeric: tabular-nums; }
-.hot { color: var(--sg-hot); }
+.dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--sg-hot); vertical-align: middle; margin-right: var(--sg-space-1); }  /* 오렌지 = 점·선 1%만 */
 
 .head { display: grid; grid-template-columns: 5fr 7fr; gap: var(--sg-space-3); align-items: end; margin-bottom: var(--sg-space-3); }
 
@@ -109,7 +109,7 @@ a.card .go { margin-top: var(--sg-space-3); font: 600 var(--sg-text-caption)/1.5
 .btn-primary { background: var(--sg-accent-fill); color: var(--sg-on-accent); }
 .btn-ghost { background: transparent; color: var(--sg-text); border-color: var(--sg-line); }
 .btn-text { background: transparent; color: var(--sg-accent); padding-left: 0; padding-right: 0; }
-.btn .arrow { color: var(--sg-hot); }  /* 오렌지는 글자로만 */
+.btn .arrow { color: inherit; }
 
 .badge {
   display: inline-flex; align-items: center; gap: var(--sg-space-1);
@@ -118,9 +118,9 @@ a.card .go { margin-top: var(--sg-space-3); font: 600 var(--sg-text-caption)/1.5
 }
 .badge-fill { background: var(--sg-accent-fill); color: var(--sg-on-accent); }
 .badge-line { box-shadow: inset 0 0 0 1px var(--sg-line); color: var(--sg-text-mute); }
-.badge-hot  { box-shadow: inset 0 0 0 1px var(--sg-hot); color: var(--sg-hot); }  /* 선 + 글자. 면 없음 */
+.badge-hot  { box-shadow: inset 0 0 0 1px var(--sg-hot); color: var(--sg-text); }  /* 1px 선만 오렌지. 글자·면 아님 */
 
-.rule-hot { width: 48px; height: 2px; background: var(--sg-hot); border: 0; margin: 0 0 var(--sg-space-2); }
+.rule-hot { width: 48px; height: 1px; background: var(--sg-hot); border: 0; margin: 0 0 var(--sg-space-2); }
 
 /* ── 코드 ── */
 pre.code {
@@ -134,7 +134,8 @@ pre.code {
 .dd .face .sd-mark { width: 96px; }
 .dd .meta { display: flex; gap: var(--sg-space-1); align-items: baseline; }
 .ok { color: var(--sg-accent); font-weight: 600; }
-.no { color: var(--sg-hot); font-weight: 600; }
+.no { color: var(--sg-text); font-weight: 600; }
+.no::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--sg-hot); vertical-align: middle; margin-right: var(--sg-space-1); }
 
 /* ── 바닥줄 ── */
 .foot {

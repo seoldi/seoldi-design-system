@@ -8,7 +8,8 @@
            JetBrains Mono 폐기. 고정폭(모노) 글꼴은 코드에만.
    - 색: 원시 팔레트 + 역할 토큰 2단. 다크가 기본(:root), 라이트는 [data-theme="light"](쿨 스노우 화이트, 2026-12-10).
          컴포넌트는 역할 토큰만 쓴다.
-   - 오렌지: 글자·선 강조 전용. 면(배경) 채우기 금지. 로고의 !는 그래픽이라 예외.
+   - 오렌지(시그널): 점·선·로고 ! 1% 포인트 전용 (2026-12-10). 제목·문장·작은 글자 칠하기 금지, 면 채우기 금지.
+     다크 #FF4D1C · 라이트 #E03E1A. 로고 !는 브랜드 원본 #F97316 그대로.
    - 로고: 2종(기본형·반전형). 최소 가로 32px(화면) / 10mm(인쇄). 여백 로고 높이의 25%.
    - 간격: 8 / 24 / 48 / 96 네 단계. 덱·영상(1920×1080)은 머리줄·바닥줄 위아래 48, 본문 좌우 144.
    v1 이름(--sg-font-en, --sg-text-* 등)은 아래에서 v2 값으로 이어 준다.
@@ -23,7 +24,9 @@
   --sg-cream:     #F5F0E8;   /* 다크 글자 · 반전형 d (라이트 배경으로는 쓰지 않음) */
   --sg-cream-dk:  #E8E0D2;   /* (v1 크림 구분선 — 새 화면에서는 쓰지 않음) */
   --sg-peri:      #B9C7F8;   /* 반전형 로고 S · 어두운 면 위 보조 글자 */
-  --sg-orange:    #F97316;   /* 강조 글자·선(다크) · 로고 ! — 면 채우기 금지 */
+  --sg-orange:    #F97316;   /* 로고 ! 전용 (브랜드 원본) */
+  --sg-signal:    #FF4D1C;   /* 시그널 레드-오렌지(다크) — 점·선 1% 포인트 */
+  --sg-signal-lt: #E03E1A;   /* 시그널 레드-오렌지(라이트) */
   --sg-orange-dk: #C2410C;   /* (v2.0 라이트 오렌지 — 2026-12-10 #D9480F로 교체) */
   --sg-ink:       #1A1A1A;   /* 라이트 본문 · 기본형 d */
   --sg-ink-soft:  #2A2A2A;   /* 다크 구분선 */
@@ -36,7 +39,7 @@
   --sg-graphite:  #111318;   /* 라이트 본문 */
   --sg-slate:     #5E6472;   /* 라이트 보조 글자 */
   --sg-cobalt:    #1638B8;   /* 라이트 강조·채우기·기본형 S(화면) */
-  --sg-orange-lt: #D9480F;   /* 라이트 오렌지 글자·선 */
+  --sg-orange-lt: #D9480F;   /* (12-10 오전 라이트 오렌지 — #E03E1A로 교체) */
 
   /* ── 2. 역할 토큰 — 다크(기본) ─────────────────────────── */
   --sg-bg:          var(--sg-night);
@@ -47,7 +50,7 @@
   --sg-accent:      var(--sg-royal-lt);   /* 링크·강조 글자 7.2:1 */
   --sg-accent-fill: var(--sg-royal-hi);   /* 버튼·배지 면 */
   --sg-on-accent:   var(--sg-white);
-  --sg-hot:         var(--sg-orange);     /* 오렌지 글자·선 6.9:1 */
+  --sg-hot:         var(--sg-signal);     /* 점·선 전용 — Night 위 5.9:1 */
   --sg-logo-s:      var(--sg-peri);       /* 반전형 */
   --sg-logo-d:      var(--sg-cream);
 
@@ -105,9 +108,9 @@
   --sg-accent:      var(--sg-cobalt);     /* 8.6:1 */
   --sg-accent-fill: var(--sg-cobalt);     /* 흰 글자 9.2:1 */
   --sg-on-accent:   var(--sg-white);
-  --sg-hot:         var(--sg-orange-lt);  /* 4.05:1 — 24px 이상·선 기준(3:1) 통과, 본문 크기(4.5:1)는 미달 */
-  --sg-logo-s:      var(--sg-cobalt);     /* 기본형 (화면 라이트 모드) */
-  --sg-logo-d:      var(--sg-graphite);
+  --sg-hot:         var(--sg-signal-lt);  /* 점·선 전용 — Snow 위 4.06:1 (비텍스트 3:1 통과) */
+  --sg-logo-s:      var(--sg-royal);      /* 기본형 — 브랜드 원본 고정 (2026-12-10) */
+  --sg-logo-d:      var(--sg-ink);
 }
 
 /* ── 글꼴 파일 (경로는 이 파일 기준: source/fonts/) ───────── */
@@ -119,5 +122,5 @@
 @font-face { font-family: 'D2Coding'; font-weight: 400; font-display: swap; src: local('D2Coding'), url('source/fonts/D2Coding-1.4.0-latin.woff2') format('woff2'); }
 
 /* ── 유틸리티 ────────────────────────────────────────────── */
-.sg-text-hot    { color: var(--sg-hot); }
-.sg-accent-line { display: block; width: 48px; height: 2px; background-color: var(--sg-hot); }  /* 선은 허용, 면은 금지 */
+.sg-dot         { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--sg-hot); vertical-align: middle; }  /* 상태 점 */
+.sg-accent-line { display: block; width: 48px; height: 1px; background-color: var(--sg-hot); }  /* 짧은 포인트 선 */
