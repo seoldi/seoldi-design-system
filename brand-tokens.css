@@ -6,7 +6,7 @@
    v2 변경 (AX 작업에서 확정한 규칙 반영)
    - 글꼴: 한글 제목 Paperlogy · 라틴/숫자 Montserrat · 본문 Pretendard · 코드 D2Coding 1.4.0
            JetBrains Mono 폐기. 고정폭(모노) 글꼴은 코드에만.
-   - 색: 원시 팔레트 + 역할 토큰 2단. 다크가 기본(:root), 라이트는 [data-theme="light"].
+   - 색: 원시 팔레트 + 역할 토큰 2단. 다크가 기본(:root), 라이트는 [data-theme="light"](쿨 스노우 화이트, 2026-12-10).
          컴포넌트는 역할 토큰만 쓴다.
    - 오렌지: 글자·선 강조 전용. 면(배경) 채우기 금지. 로고의 !는 그래픽이라 예외.
    - 로고: 2종(기본형·반전형). 최소 가로 32px(화면) / 10mm(인쇄). 여백 로고 높이의 25%.
@@ -20,16 +20,23 @@
   --sg-royal:     #0D21A5;   /* Primary — 로고 S(기본형), 강조 면 */
   --sg-royal-hi:  #3346D6;   /* 다크에서 채우기용 Royal (흰 글자 7.0:1) */
   --sg-royal-lt:  #8B96F2;   /* 다크에서 글자용 Royal (Night 위 7.2:1) */
-  --sg-cream:     #F5F0E8;   /* 라이트 배경 · 다크 글자 · 반전형 d */
-  --sg-cream-dk:  #E8E0D2;   /* 라이트 구분선 */
+  --sg-cream:     #F5F0E8;   /* 다크 글자 · 반전형 d (라이트 배경으로는 쓰지 않음) */
+  --sg-cream-dk:  #E8E0D2;   /* (v1 크림 구분선 — 새 화면에서는 쓰지 않음) */
   --sg-peri:      #B9C7F8;   /* 반전형 로고 S · 어두운 면 위 보조 글자 */
   --sg-orange:    #F97316;   /* 강조 글자·선(다크) · 로고 ! — 면 채우기 금지 */
-  --sg-orange-dk: #C2410C;   /* 라이트에서 오렌지 글자 (Cream 위 4.56:1) */
+  --sg-orange-dk: #C2410C;   /* (v2.0 라이트 오렌지 — 2026-12-10 #D9480F로 교체) */
   --sg-ink:       #1A1A1A;   /* 라이트 본문 · 기본형 d */
   --sg-ink-soft:  #2A2A2A;   /* 다크 구분선 */
   --sg-night:     #0D0D0F;   /* 다크 배경 (AX 덱·영상과 같은 값) */
   --sg-night-up:  #16161A;   /* 다크 표면(카드) */
   --sg-white:     #FFFFFF;
+  /* 라이트 모드 전용 (2026-12-10 모던 IT 개편 — 베이지 라이트 폐기) */
+  --sg-snow:      #F7F8FA;   /* 라이트 배경 */
+  --sg-snow-line: #E2E5EC;   /* 라이트 구분선 */
+  --sg-graphite:  #111318;   /* 라이트 본문 */
+  --sg-slate:     #5E6472;   /* 라이트 보조 글자 */
+  --sg-cobalt:    #1638B8;   /* 라이트 강조·채우기·기본형 S(화면) */
+  --sg-orange-lt: #D9480F;   /* 라이트 오렌지 글자·선 */
 
   /* ── 2. 역할 토큰 — 다크(기본) ─────────────────────────── */
   --sg-bg:          var(--sg-night);
@@ -88,18 +95,19 @@
 }
 
 /* ── 역할 토큰 — 라이트 (공공기관·문서·인쇄용 선택 모드) ───── */
+/* 2026-12-10 모던 IT 개편: 베이지(Cream) 라이트 폐기 → 쿨 스노우 화이트. 대비는 Snow 배경 기준 */
 [data-theme="light"] {
-  --sg-bg:          var(--sg-cream);
-  --sg-surface:     var(--sg-white);
-  --sg-line:        var(--sg-cream-dk);
-  --sg-text:        var(--sg-ink);        /* 15.3:1 */
-  --sg-text-mute:   #666666;              /* 5.1:1 */
-  --sg-accent:      var(--sg-royal);      /* 10.4:1 */
-  --sg-accent-fill: var(--sg-royal);
+  --sg-bg:          var(--sg-snow);       /* #F7F8FA */
+  --sg-surface:     var(--sg-white);      /* 카드는 순백 + 1px 선으로 분리 */
+  --sg-line:        var(--sg-snow-line);  /* #E2E5EC */
+  --sg-text:        var(--sg-graphite);   /* 17.5:1 */
+  --sg-text-mute:   var(--sg-slate);      /* 5.6:1 */
+  --sg-accent:      var(--sg-cobalt);     /* 8.6:1 */
+  --sg-accent-fill: var(--sg-cobalt);     /* 흰 글자 9.2:1 */
   --sg-on-accent:   var(--sg-white);
-  --sg-hot:         var(--sg-orange-dk);  /* 4.56:1 */
-  --sg-logo-s:      var(--sg-royal);      /* 기본형 */
-  --sg-logo-d:      var(--sg-ink);
+  --sg-hot:         var(--sg-orange-lt);  /* 4.05:1 — 24px 이상·선 기준(3:1) 통과, 본문 크기(4.5:1)는 미달 */
+  --sg-logo-s:      var(--sg-cobalt);     /* 기본형 (화면 라이트 모드) */
+  --sg-logo-d:      var(--sg-graphite);
 }
 
 /* ── 글꼴 파일 (경로는 이 파일 기준: source/fonts/) ───────── */

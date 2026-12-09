@@ -84,13 +84,13 @@ a.card .go { margin-top: var(--sg-space-3); font: 600 var(--sg-text-caption)/1.5
 .swatch .face { aspect-ratio: 5 / 4; display: grid; place-items: center; position: relative; }
 .swatch .face .sd-mark { width: 168px; }
 .swatch .meta { padding: var(--sg-space-2); background: var(--sg-surface); }
-.face.f-cream { background: #F5F0E8; }
+.face.f-light { background: #F7F8FA; }  /* 밝은 배경 견본 = Snow (베이지 폐기 2026-12-10) */
 .face.f-royal { background: #0D21A5; }
 .face.f-night { background: #0D0D0F; }
 .face.f-ink   { background: #1A1A1A; }
 .face .tag { position: absolute; top: var(--sg-space-2); left: var(--sg-space-2); font: 600 var(--sg-text-caption)/1 var(--sg-font-latin); letter-spacing: 0.04em; }
-.face.f-cream .tag { color: #666666; }
-.face:not(.f-cream) .tag { color: #B9C7F8; }
+.face.f-light .tag { color: #5E6472; }
+.face:not(.f-light) .tag { color: #B9C7F8; }
 
 /* ── 표 ── */
 .tbl { width: 100%; border-collapse: collapse; font-size: var(--sg-text-body); }
