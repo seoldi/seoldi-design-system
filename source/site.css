@@ -145,10 +145,6 @@ pre.code {
   font: 500 var(--sg-text-caption)/1.5 var(--sg-font-body); color: var(--sg-text-mute);
 }
 .foot .sd-mark { width: 32px; opacity: .5; }
-/* 별 마크는 어두운 배경 전용 — 라이트 테마에서는 어두운 타일 위에 올린다 (별 자체는 32px 유지) */
-[data-theme="light"] .top .home .sd-mark,
-[data-theme="light"] .foot .sd-mark,
-[data-theme="light"] .mini-top .sd-mark { width: 40px; padding: 4px; box-sizing: border-box; background: #0B0B0C; border-radius: 8px; }
 
 /* ── 반응형 ── */
 @media (max-width: 1200px) {

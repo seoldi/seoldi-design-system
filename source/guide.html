@@ -6,9 +6,9 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/mark-dark-lime.svg">
 <title>설디그래픽스 · 브랜드 가이드</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="tokens.css?v=20261212b">
-<link rel="stylesheet" href="site.css?v=20261212b">
-<script src="site.js?v=20261212b"></script>
+<link rel="stylesheet" href="tokens.css?v=20261212c">
+<link rel="stylesheet" href="site.css?v=20261212c">
+<script src="site.js?v=20261212c"></script>
 <style>
   .clear-demo { display: grid; place-items: center; padding: var(--sg-space-3); background: #0D0D0F; border: 1px solid var(--sg-line); border-radius: 16px; }
   .clear-box { position: relative; padding: 60px; outline: 1px dashed #C8FF00; }   /* 별 마크 240×240 → 높이 × 0.25 = 60 */
@@ -43,7 +43,7 @@
   <section class="sec" id="logo">
     <div class="head">
       <div><p class="kicker">LOGO SYSTEM</p><h2 class="h2">마크는 별 하나만 씁니다.</h2></div>
-      <p class="body" style="margin:0">블루 별 + 라임 태그 <code>mark-dark-lime.svg</code>(2026-12-12 확정)가 이 사이트의 유일한 마크입니다. 머리줄·바닥줄·파비콘·본문 모두 같은 파일을 씁니다. <strong>어두운 배경 전용</strong>이라 밝은 면에서는 어두운 타일 위에 올립니다. 색은 원본 파일 그대로 쓰고 단색으로 다시 칠하지 않습니다. 옛 Sd! 레터마크는 이 사이트에서 쓰지 않습니다.</p>
+      <p class="body" style="margin:0">블루 별 + 라임 태그 별 마크(2026-12-12 확정)가 이 사이트의 유일한 마크입니다. 어두운 면은 <code>mark-dark-lime.svg</code>, 밝은 면은 <code>mark-light-lime.svg</code>(임시 라이트본)를 박스·타일 없이 그대로 올립니다. 파비콘은 다크본입니다. 색은 원본 파일 그대로 쓰고 단색으로 다시 칠하지 않습니다. 옛 Sd! 레터마크는 이 사이트에서 쓰지 않습니다.</p>
     </div>
     <div class="g3">
       <div class="swatch">
@@ -55,8 +55,8 @@
         <div class="meta"><h3 class="h3">Ink · Matte 배경</h3><p class="cap">어두운 면이면 그대로 씁니다. 글로우·그림자를 따로 넣지 않습니다.</p></div>
       </div>
       <div class="swatch">
-        <div class="face f-light"><span class="tag">ON SNOW · 타일</span><span class="sd-mark" style="width:96px;padding:12px;box-sizing:border-box;background:#0B0B0C;border-radius:16px"></span></div>
-        <div class="meta"><h3 class="h3">밝은 배경</h3><p class="cap">Snow·흰 면에는 직접 올리지 않고, 어두운 타일(#0B0B0C) 위에 올립니다. 라이트 테마 머리줄도 같은 방식.</p></div>
+        <div class="face f-light"><span class="tag">ON SNOW</span><span class="sd-mark"></span></div>
+        <div class="meta"><h3 class="h3">밝은 배경 — 라이트본 (임시)</h3><p class="cap"><code>mark-light-lime.svg</code> · 시안 끝 #2A7BC4 · 태그 딥 그린 #3F6212 계열 (Snow 위 4.2~8.2:1). 박스·타일 없이 그대로 · 라이트 테마 머리줄·바닥줄도 같은 파일. 공식 라이트본이 오면 교체.</p></div>
       </div>
     </div>
     <div class="g3" style="margin-top: var(--sg-space-2)">
@@ -154,15 +154,15 @@
   <section class="sec" id="dont">
     <div class="head">
       <div><p class="kicker">DON'T</p><h2 class="h2">이렇게 쓰지 않습니다.</h2></div>
-      <p class="body" style="margin:0">별 마크 원본 파일 그대로, 어두운 배경에만 씁니다.</p>
+      <p class="body" style="margin:0">별 마크 원본 파일 그대로, 박스 없이 씁니다.</p>
     </div>
     <div class="g4">
       <div class="swatch dd"><div class="face f-night"><span class="sd-mark"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">어두운 배경 + 원본</span></div></div>
       <div class="swatch dd"><div class="face f-night"><span class="sd-mark" style="transform:scaleX(.6)"></span></div><div class="meta"><span class="no">금지</span><span class="cap">왜곡·늘림</span></div></div>
       <div class="swatch dd"><div class="face f-night"><span class="sd-mark" style="transform:rotate(-18deg)"></span></div><div class="meta"><span class="no">금지</span><span class="cap">회전</span></div></div>
       <div class="swatch dd"><div class="face f-night"><span class="sd-mark" style="filter:drop-shadow(0 0 16px rgba(80,180,227,.9))"></span></div><div class="meta"><span class="no">금지</span><span class="cap">그림자·글로우 추가</span></div></div>
-      <div class="swatch dd"><div class="face f-light"><span class="sd-mark" style="width:96px;padding:12px;box-sizing:border-box;background:#0B0B0C;border-radius:16px"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">밝은 배경 + 어두운 타일</span></div></div>
-      <div class="swatch dd"><div class="face f-light"><span class="sd-mark"></span></div><div class="meta"><span class="no">금지</span><span class="cap">밝은 배경에 바로 올리기</span></div></div>
+      <div class="swatch dd"><div class="face f-light"><span class="sd-mark"></span></div><div class="meta"><span class="ok">허용</span><span class="cap">밝은 배경 + 라이트본</span></div></div>
+      <div class="swatch dd"><div class="face f-light"><span class="sd-mark" style="width:96px;padding:12px;box-sizing:border-box;background:#0B0B0C;border-radius:16px"></span></div><div class="meta"><span class="no">금지</span><span class="cap">박스·타일 깔기</span></div></div>
       <div class="swatch dd"><div class="face f-royal"><span class="sd-mark"></span></div><div class="meta"><span class="no">금지</span><span class="cap">Royal 배경 (블루 위 블루)</span></div></div>
       <div class="swatch dd"><div class="face f-night"><span class="sd-mark" style="width:24px"></span></div><div class="meta"><span class="no">금지</span><span class="cap">32px 미만</span></div></div>
     </div>

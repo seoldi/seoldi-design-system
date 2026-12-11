@@ -20,12 +20,12 @@
 | 파일 | 용도 | 규격 | 배경 | 언제 씀 | 날짜 |
 | --- | --- | --- | --- | --- | --- |
 | `logo/logo.svg` | Sd! 레터마크 **기본형** (S 로열 `#0D21A5` · d 꼬리 잉크 `#1A1A1A` · ! 오렌지) | SVG, viewBox 78×58 | Cream(밝은 배경) | 기본. 밝은 배경 전부. seoldi.com 헤더 `img/logo.svg`와 같은 파일 | 2026-12-08 |
-| `logo/logo-dark-gradient.svg` | **다크 그라데이션 (확정 2026-12-10)** — S 블루 그라데이션(`#1F18D3`·`#2F5CDB`→`#42ADE4`) · ! 막대 레드 `#FF523F`→블루 `#235DCB` · 점 핑크→레드 (`#FF8DCC`→`#AA4327`) · d 그레이 (`#515C73`→`#21203D`) | SVG, viewBox 294×215 (Figma 내보내기, 필터 없음) | Night `#05060F` · Matte `#090C16` · Ink | 어두운 배경 대표 로고 | 2026-12-10 |
-| `logo/mark-dark-lime.svg` | **별 마크 라임 (확정 2026-12-12)** — 블루 별 그라데이션(`#426EE0`→`#3836CD`→`#50B4E3`) + 라임 태그(`#A1CA00`→`#DEFF5E`→`#D4FF46`) | SVG, viewBox 166×166 | Night · `#0B0B0C` (어두운 배경 전용) | 사이트 헤더·파비콘·영상 끝 장면 심볼. 정식 로고는 Sd! 2종 | 2026-12-12 |
-| `logo/logo-light-gradient.svg` | **라이트 그라데이션 (확정 2026-12-10)** — S 블루 그라데이션(`#625EC5`→`#1F18D3`→`#42ADE4`) · ! 막대 레드 `#DD5B54`→블루 `#235DCB` · 점 핑크→레드 · d 검정→`#3E404B`→블루 `#3A68CC` | SVG, viewBox 294×215 (Figma 내보내기, 필터 없음) | Snow `#F7F8FA` · Cream | 밝은 배경 대표 로고 | 2026-12-10 |
+| `logo/mark-dark-lime.svg` | **별 마크 라임 (확정 2026-12-12)** — 블루 별 그라데이션(`#426EE0`→`#3836CD`→`#50B4E3`) + 라임 태그(`#A1CA00`→`#DEFF5E`→`#D4FF46`) | SVG, viewBox 166×166 | Night · `#0B0B0C` (어두운 배경 전용) | 사이트 헤더·파비콘·영상 끝 장면 심볼 (다크본) | 2026-12-12 |
+| `logo/mark-light-lime.svg` | **별 마크 라이트본 (임시 2026-12-12)** — 다크본 복사, Snow 대비 보정: 시안 끝 `#50B4E3`→`#2A7BC4` · 라임 태그→딥 그린 `#365314`→`#4D7C0F`→`#3F6212` | SVG, viewBox 166×166 | Snow `#F7F8FA` · 흰 면 (박스·타일 없이) | 밝은 면의 별 마크. 공식 라이트본이 오면 교체 | 2026-12-12 |
 | `logo/20261208_logo_wordmark-seoldi-graphics_seoldi-com.svg` | 워드마크 "SEOLDI / GRAPHICS" | SVG, viewBox 380×131 | 밝은 배경 | seoldi.com 메인 표기 | 2026-12-08 |
 
 > 2026-12-10: 옛 반전형 `logo-reverse.svg`(Royal) · `logo-reverse-dark.svg` · `logo-reverse-dark-glow.svg`는 다크·라이트 그라데이션 로고로 교체되어 로컬에서 삭제됨(라이브 서버 `html/brand/assets/logo/`에는 아직 남아 있음). `logo.svg`(옛 기본형)는 seoldi.com 헤더가 쓰고 있어 유지.
+> 2026-12-12: Sd! 그라데이션 2종(`logo-dark-gradient.svg`·`logo-light-gradient.svg`)은 설옥 별도 백업 후 원본·`source/`·공개 레포·서버 `html/brand/`에서 삭제. `source/`·서버의 `logo.svg`도 브랜드 사이트에서 안 써서 삭제(원본 `assets/logo/logo.svg`는 seoldi.com v1 헤더 호환용으로 유지).
 
 **허용 변형은 기본형·반전형 두 가지** (옛 "다크형" 이름은 "반전형"으로 통일, 2026-12-08). 반전형은 배경에 따라 S 색만 갈림 — Royal = Peri, Night·Ink = 일렉트릭 블루(48px 이상 글로우) (2026-12-10). 금지 규칙은 CI(`~/.claude/rules/brand.md`)가 원본.
 
