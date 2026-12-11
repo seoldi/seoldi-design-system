@@ -1,5 +1,5 @@
 /* =============================================================
-   SEOLDI GRAPHICS — Brand Design Tokens v2.0 (2026-12-10)
+   SEOLDI GRAPHICS — Brand Design Tokens v2.1 (2026-12-12)
    사용법: <link rel="stylesheet" href="brand-tokens.css">
           또는 프로젝트 CSS 상단에 @import 후 var(--sg-*) 사용
 
@@ -9,8 +9,11 @@
            JetBrains Mono 폐기. 고정폭(모노) 글꼴은 코드에만.
    - 색: 원시 팔레트 + 역할 토큰 2단. 다크가 기본(:root), 라이트는 [data-theme="light"](쿨 스노우 화이트, 2026-12-10).
          컴포넌트는 역할 토큰만 쓴다.
-   - 오렌지(시그널): 점·선·로고 ! 1% 포인트 전용 (2026-12-10). 제목·문장·작은 글자 칠하기 금지, 면 채우기 금지.
-     다크 #FF4D1C · 라이트 #E03E1A. 로고 !는 브랜드 원본 #F97316 그대로.
+   - 포인트: 일렉트릭 라임 #C8FF00(~#D9FF00) (2026-12-12 설옥님 확정 — 오렌지 #FF4D1C 대체).
+     투트랙: 다크 배경에서는 강조 단어·도트·아이콘·CTA 테두리에 직접 쓴다(Night 위 16.4:1).
+             라이트(Snow) 배경에서는 라임 글자·가는 선 금지(1.1:1) — 솔리드 라임 버튼(검정 #0B0B0C 글자)·작은 배지·점만.
+             라이트의 강조 글자는 잉크 #0B0B0C 또는 딥 그린 #3F6212(Snow 위 6.7:1).
+     옛 시그널 오렌지(#FF4D1C/#E03E1A)는 폐기. 로고 !는 로고 파일 색 그대로.
    - 로고: 2종(기본형·반전형). 최소 가로 32px(화면) / 10mm(인쇄). 여백 로고 높이의 25%.
    - 간격: 8 / 24 / 48 / 96 네 단계. 덱·영상(1920×1080)은 머리줄·바닥줄 위아래 48, 본문 좌우 144.
    v1 이름(--sg-font-en, --sg-text-* 등)은 아래에서 v2 값으로 이어 준다.
@@ -25,9 +28,13 @@
   --sg-cream:     #F5F0E8;   /* 다크 글자 · 반전형 d (라이트 배경으로는 쓰지 않음) */
   --sg-cream-dk:  #E8E0D2;   /* (v1 크림 구분선 — 새 화면에서는 쓰지 않음) */
   --sg-peri:      #B9C7F8;   /* 반전형 로고 S · 어두운 면 위 보조 글자 */
-  --sg-orange:    #F97316;   /* 로고 ! 전용 (브랜드 원본) */
-  --sg-signal:    #FF4D1C;   /* 시그널 레드-오렌지(다크) — 점·선 1% 포인트 */
-  --sg-signal-lt: #E03E1A;   /* 시그널 레드-오렌지(라이트) */
+  --sg-orange:    #F97316;   /* (폐기 2026-12-12 — 옛 seoldi.com v1 화면 호환용으로만 남김) */
+  --sg-lime:      #C8FF00;   /* 포인트 — 일렉트릭 라임 (2026-12-12). 다크: 강조 단어·점·아이콘·CTA / 라이트: 솔리드 버튼·배지·점만 */
+  --sg-lime-hi:   #D9FF00;   /* 라임 밝은 쪽 (그라데이션·호버) */
+  --sg-lime-deep: #3F6212;   /* 딥 그린 — 라이트 배경의 강조 글자·선 (Snow 위 6.7:1) */
+  --sg-on-lime:   #0B0B0C;   /* 라임 면 위 글자 (16.6:1) */
+  --sg-signal:    #FF4D1C;   /* (폐기 2026-12-12 — 라임으로 교체. 옛 화면 호환용으로만 남김) */
+  --sg-signal-lt: #E03E1A;   /* (폐기 2026-12-12) */
   --sg-electric:  #3B82F6;   /* 일렉트릭 블루 — 다크 반전형 로고 S (2026-12-10 확정) */
   --sg-electric-dk: #2563EB; /* 일렉트릭 블루 진한 쪽 (대안) */
   --sg-orange-dk: #C2410C;   /* (v2.0 라이트 오렌지 — 2026-12-10 #D9480F로 교체) */
@@ -53,10 +60,12 @@
   --sg-accent:      var(--sg-royal-lt);   /* 링크·강조 글자 7.2:1 */
   --sg-accent-fill: var(--sg-royal-hi);   /* 버튼·배지 면 */
   --sg-on-accent:   var(--sg-white);
-  --sg-hot:         var(--sg-signal);     /* 점·선 전용 — Night 위 5.9:1 */
+  --sg-hot:         var(--sg-lime);       /* 포인트 — 강조 단어·점·아이콘·CTA 테두리 (Night 위 16.4:1) */
+  --sg-hot-fill:    var(--sg-lime);       /* 솔리드 포인트 버튼·배지 면 */
+  --sg-on-hot:      var(--sg-on-lime);    /* 그 위 글자 */
   --sg-logo-s:      var(--sg-electric);   /* 반전형(다크) — 확정. Royal 배경 위 반전형은 Peri 그대로 */
   --sg-logo-d:      var(--sg-cream);
-  --sg-logo-bang:   var(--sg-orange);     /* 로고 ! — 브랜드 원본 #F97316 유지 (시그널 #FF4D1C는 UI 점·선 전용) */
+  --sg-logo-bang:   var(--sg-orange);     /* (안 씀 — 로고는 SVG 파일 색 그대로, 2026-12-10) */
   --sg-logo-glow:   rgba(59,130,246,.55); /* 48px 이상에서만 S 뒤 글로우. 32px 이하·인쇄는 단색 */
 
   /* ── 3. 글꼴 ─────────────────────────────────────────────── */
@@ -113,10 +122,12 @@
   --sg-accent:      var(--sg-cobalt);     /* 8.6:1 */
   --sg-accent-fill: var(--sg-cobalt);     /* 흰 글자 9.2:1 */
   --sg-on-accent:   var(--sg-white);
-  --sg-hot:         var(--sg-signal-lt);  /* 점·선 전용 — Snow 위 4.06:1 (비텍스트 3:1 통과) */
+  --sg-hot:         var(--sg-lime-deep);  /* 라이트에서는 강조 글자·선을 딥 그린으로 (Snow 위 6.7:1). 라임 글자·선 금지 */
+  --sg-hot-fill:    var(--sg-lime);       /* 솔리드 라임 버튼·배지·점만 (검정 글자) */
+  --sg-on-hot:      var(--sg-on-lime);
   --sg-logo-s:      var(--sg-royal);      /* 기본형 — 브랜드 원본 고정 (2026-12-10) */
   --sg-logo-d:      var(--sg-ink);
-  --sg-logo-bang:   var(--sg-orange);     /* 기본형 ! — 원본 */
+  --sg-logo-bang:   var(--sg-orange);     /* (안 씀) */
   --sg-logo-glow:   transparent;          /* 라이트에는 글로우 없음 */
 }
 
