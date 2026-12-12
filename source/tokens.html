@@ -6,9 +6,9 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/mark-dark-lime.svg">
 <title>설디그래픽스 · 디자인 토큰</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="tokens.css?v=20261212d">
-<link rel="stylesheet" href="site.css?v=20261212d">
-<script src="site.js?v=20261212d"></script>
+<link rel="stylesheet" href="tokens.css?v=20261212f">
+<link rel="stylesheet" href="site.css?v=20261212f">
+<script src="site.js?v=20261212f"></script>
 <style>
   .space-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--sg-space-2); align-items: center; padding: var(--sg-space-1) 0; }
   .space-bar { height: 24px; background: var(--sg-accent-fill); border-radius: 4px; }
@@ -45,21 +45,25 @@
   <section class="sec" id="color">
     <div class="head">
       <div><p class="kicker">COLOR · ROLE TOKENS</p><h2 class="h2">컴포넌트는 역할 토큰만 씁니다.</h2></div>
-      <p class="body" style="margin:0">원시 팔레트는 모드와 무관하게 고정입니다. 역할 토큰은 다크(기본)·라이트(쿨 스노우 화이트)에서 값이 바뀝니다. 라이트 대비는 Snow #F7F8FA 기준. 대비는 본문 4.5:1, 24px 이상 3:1이 기준입니다.</p>
+      <p class="body" style="margin:0">원시 팔레트는 모드와 무관하게 고정입니다. 역할 토큰은 다크(기본)·라이트(v2.5 VEED 결 — 99% 무채색 + 라임 점화 1곳)에서 값이 바뀝니다. 라이트 대비는 캔버스 #FFFFFF 기준. 라이트에서는 코발트·연보라 등 다른 유채색을 쓰지 않습니다. 대비는 본문 4.5:1, 24px 이상 3:1이 기준입니다.</p>
     </div>
     <table class="tbl">
       <thead><tr><th>역할 토큰</th><th>다크 (기본)</th><th>라이트</th><th>쓰는 곳</th></tr></thead>
       <tbody>
-        <tr><td><code>--sg-bg</code></td><td><span class="chip" style="background:#0D0D0F"></span>#0D0D0F Night</td><td><span class="chip" style="background:#F7F8FA"></span>#F7F8FA Snow</td><td>배경</td></tr>
-        <tr><td><code>--sg-surface</code></td><td><span class="chip" style="background:#16161A"></span>#16161A</td><td><span class="chip" style="background:#FFFFFF"></span>#FFFFFF</td><td>카드·표면</td></tr>
-        <tr><td><code>--sg-line</code></td><td><span class="chip" style="background:#2A2A2A"></span>#2A2A2A</td><td><span class="chip" style="background:#E2E5EC"></span>#E2E5EC</td><td>구분선</td></tr>
-        <tr><td><code>--sg-text</code></td><td><span class="chip" style="background:#F5F0E8"></span>#F5F0E8 · 17.1:1</td><td><span class="chip" style="background:#111318"></span>#111318 · 17.5:1</td><td>본문</td></tr>
-        <tr><td><code>--sg-text-mute</code></td><td><span class="chip" style="background:#9A9A9A"></span>#9A9A9A · 6.9:1</td><td><span class="chip" style="background:#5E6472"></span>#5E6472 · 5.6:1</td><td>보조 글자</td></tr>
-        <tr><td><code>--sg-accent</code></td><td><span class="chip" style="background:#8B96F2"></span>#8B96F2 · 7.2:1</td><td><span class="chip" style="background:#1638B8"></span>#1638B8 · 8.6:1</td><td>링크·강조 글자</td></tr>
-        <tr><td><code>--sg-accent-fill</code></td><td><span class="chip" style="background:#3346D6"></span>#3346D6</td><td><span class="chip" style="background:#1638B8"></span>#1638B8 (흰 글자 9.2:1)</td><td>버튼·배지 면 (흰 글자)</td></tr>
-        <tr><td><code>--sg-hot</code></td><td><span class="chip" style="background:#C8FF00"></span>#C8FF00 Lime · 16.4:1</td><td><span class="chip" style="background:#3F6212"></span>#3F6212 Deep Green · 6.7:1</td><td>포인트 — 다크: 강조 단어·점·아이콘·CTA 테두리 / 라이트: 강조 글자·선 (라임 글자 금지)</td></tr>
-        <tr><td><code>--sg-hot-fill</code></td><td><span class="chip" style="background:#C8FF00"></span>#C8FF00</td><td><span class="chip" style="background:#C8FF00"></span>#C8FF00</td><td>솔리드 라임 버튼·배지 면 (2026-12-12)</td></tr>
-        <tr><td><code>--sg-on-hot</code></td><td><span class="chip" style="background:#0B0B0C"></span>#0B0B0C · 16.6:1</td><td><span class="chip" style="background:#0B0B0C"></span>#0B0B0C</td><td>라임 면 위 글자</td></tr>
+        <tr><td><code>--sg-bg</code></td><td><span class="chip" style="background:#0D0D0F"></span>#0D0D0F Night</td><td><span class="chip" style="background:#FFFFFF"></span>#FFFFFF 캔버스</td><td>배경</td></tr>
+        <tr><td><code>--sg-surface</code></td><td><span class="chip" style="background:#16161A"></span>#16161A</td><td><span class="chip" style="background:#FFFFFF"></span>#FFFFFF + 헤어라인</td><td>카드·표면</td></tr>
+        <tr><td><code>--sg-surface-2</code></td><td><span class="chip" style="background:#1C1C21"></span>#1C1C21</td><td><span class="chip" style="background:#F2F1F0"></span>#F2F1F0 웜미스트</td><td>보조 카드·면·트랙 (v2.5)</td></tr>
+        <tr><td><code>--sg-line</code></td><td><span class="chip" style="background:#2A2A2A"></span>#2A2A2A</td><td><span class="chip" style="background:#E6E6E7"></span>#E6E6E7 헤어라인</td><td>구분선</td></tr>
+        <tr><td><code>--sg-text</code></td><td><span class="chip" style="background:#F5F0E8"></span>#F5F0E8 · 17.1:1</td><td><span class="chip" style="background:#0C0A09"></span>#0C0A09 카본 · 19.6:1</td><td>제목·본문</td></tr>
+        <tr><td><code>--sg-text-2</code></td><td><span class="chip" style="background:#C9C4BB"></span>#C9C4BB</td><td><span class="chip" style="background:#444446"></span>#444446 · 9.9:1</td><td>보조 글자 (v2.5)</td></tr>
+        <tr><td><code>--sg-text-mute</code></td><td><span class="chip" style="background:#9A9A9A"></span>#9A9A9A · 6.9:1</td><td><span class="chip" style="background:#71737A"></span>#71737A · 4.7:1</td><td>흐린 글자·캡션</td></tr>
+        <tr><td><code>--sg-accent</code></td><td><span class="chip" style="background:#8B96F2"></span>#8B96F2 · 7.2:1</td><td><span class="chip" style="background:#083300"></span>#083300 포레스트 잉크 · 14.9:1</td><td>링크·강조 글자·활성 테두리</td></tr>
+        <tr><td><code>--sg-accent-fill</code></td><td><span class="chip" style="background:#3346D6"></span>#3346D6</td><td><span class="chip" style="background:#0C0A09"></span>#0C0A09 (흰 글자)</td><td>일반 버튼·채우기 면 (흰 글자)</td></tr>
+        <tr><td><code>--sg-hot</code></td><td><span class="chip" style="background:#C8FF00"></span>#C8FF00 Lime · 16.4:1</td><td><span class="chip" style="background:#083300"></span>#083300 포레스트 잉크</td><td>포인트 — 다크: 강조 단어·점·아이콘·CTA 테두리 / 라이트: 강조 글자·선·아이콘 (라임 글자 금지)</td></tr>
+        <tr><td><code>--sg-hot-fill</code></td><td><span class="chip" style="background:#C8FF00"></span>#C8FF00</td><td><span class="chip" style="background:#C8FF00"></span>#C8FF00 라임 스파크</td><td>솔리드 라임 버튼·배지 면 — 라이트는 화면당 핵심 CTA·활성 1곳만</td></tr>
+        <tr><td><code>--sg-on-hot</code></td><td><span class="chip" style="background:#0B0B0C"></span>#0B0B0C · 16.6:1</td><td><span class="chip" style="background:#083300"></span>#083300</td><td>라임 면 위 글자</td></tr>
+        <tr><td><code>--sg-hot-soft</code></td><td><span class="chip" style="background:#2A3300"></span>라임 12%</td><td><span class="chip" style="background:#E6FFC8"></span>#E6FFC8 민트 미스트</td><td>선택된 행·배지·소프트 하이라이트 (v2.5)</td></tr>
+        <tr><td><code>--sg-chart-1~5</code></td><td colspan="2"><span class="chip" style="background:#0C0A09"></span><span class="chip" style="background:#083300"></span><span class="chip" style="background:#444446"></span><span class="chip" style="background:#9E9E9E"></span><span class="chip" style="background:#D6D8D4"></span> #0C0A09 → #083300 → #444446 → #9E9E9E → #D6D8D4</td><td>라이트 차트·와플·비교 막대 5단계 (v2.5)</td></tr>
         <tr><td>마크</td><td><code>mark-dark-lime.svg</code></td><td><code>mark-dark-lime.svg</code></td><td>별 마크 하나로 통일 · 색은 파일 고정 (<code>--sg-logo-*</code> 토큰은 더 쓰지 않음)</td></tr>
       </tbody>
     </table>
@@ -71,10 +75,10 @@
       <div><p class="kicker">TYPE SCALE</p><h2 class="h2">여섯 단계 밖으로 나가지 않습니다.</h2></div>
       <p class="body" style="margin:0">자간은 크기에 반비례, 행간은 크기에 비례합니다. 예외는 코드 14px 하나. 숫자가 줄 서는 표에는 <code>tabular-nums</code>를 겁니다.</p>
     </div>
-    <div class="scale-row"><div><b>Display</b><p class="cap num">96 / 모바일 44 · Paperlogy 700 · 1.05 · -0.03em<br><code>--sg-text-display</code></p></div><p class="display">설디 96</p></div>
-    <div class="scale-row"><div><b>H1</b><p class="cap num">64 / 34 · Paperlogy 700 · 1.10 · -0.025em<br><code>--sg-text-h1</code></p></div><p class="h1">기획부터 구현까지</p></div>
-    <div class="scale-row"><div><b>H2</b><p class="cap num">40 / 26 · Paperlogy 600 · 1.20 · -0.02em<br><code>--sg-text-h2</code></p></div><p class="h2">설디그래픽스가 잇습니다</p></div>
-    <div class="scale-row"><div><b>H3</b><p class="cap num">24 / 20 · Paperlogy 600 · 1.40 · -0.01em<br><code>--sg-text-h3</code></p></div><p class="h3">현장 데이터를 한 화면으로</p></div>
+    <div class="scale-row"><div><b>Display · KPI</b><p class="cap num">48 / 모바일 36 · Paperlogy 700 · 1.10 · -0.02em · tabular-nums<br><code>--sg-text-display</code></p></div><p class="display">8,320</p></div>
+    <div class="scale-row"><div><b>H1</b><p class="cap num">40 / 28 · Paperlogy 700 · 1.20 · -0.025em<br><code>--sg-text-h1</code></p></div><p class="h1">기획부터 구현까지</p></div>
+    <div class="scale-row"><div><b>H2 · 카드 제목</b><p class="cap num">20 / 18 · Pretendard 600 · 1.40 · -0.01em<br><code>--sg-text-h2</code></p></div><p class="h2">설디그래픽스가 잇습니다</p></div>
+    <div class="scale-row"><div><b>H3 · 리드</b><p class="cap num">18 / 16 · Pretendard 600 · 1.50 · -0.01em<br><code>--sg-text-h3</code></p></div><p class="h3">현장 데이터를 한 화면으로</p></div>
     <div class="scale-row"><div><b>Body</b><p class="cap num">16 · Pretendard 400/600 · 1.70 · -0.01em<br><code>--sg-text-body</code></p></div><p>본문은 16px입니다. 강조는 <strong>600</strong>으로만 합니다.</p></div>
     <div class="scale-row"><div><b>Caption</b><p class="cap num">12 / 13 · Pretendard 500 · 1.50 · +0.01em<br><code>--sg-text-caption</code></p></div><p class="cap">메타 · 라벨 · 출처 2026-12-10</p></div>
     <div class="scale-row"><div><b>Code</b><p class="cap num">14 고정 · D2Coding 400 · 1.60 · 0<br><code>--sg-text-code</code></p></div><p><code style="box-shadow:none;padding:0;font-size:14px">const gap = [8, 24, 48, 96];</code></p></div>

@@ -51,11 +51,11 @@ code, pre, kbd { font-family: var(--sg-font-code); font-size: var(--sg-text-code
 
 .kicker { font: 600 var(--sg-text-caption)/1.5 var(--sg-font-latin); letter-spacing: 0.04em; color: var(--sg-text-mute); margin: 0 0 var(--sg-space-2); }
 .kicker b { color: var(--sg-text); font-weight: 600; }
-.display { font: 700 var(--sg-text-display)/1.05 var(--sg-font-title); letter-spacing: -0.03em; margin: 0; }
-.h1 { font: 700 var(--sg-text-h1)/1.1 var(--sg-font-title); letter-spacing: -0.025em; margin: 0; }
-.h2 { font: 600 var(--sg-text-h2)/1.2 var(--sg-font-title); letter-spacing: -0.02em; margin: 0; }
-.h3 { font: 600 var(--sg-text-h3)/1.4 var(--sg-font-title); letter-spacing: -0.01em; margin: 0; }
-.lead { font: 400 var(--sg-text-h3)/1.4 var(--sg-font-title); letter-spacing: -0.01em; color: var(--sg-text-mute); margin: var(--sg-space-2) 0 0; max-width: 816px; }
+.display { font: 700 var(--sg-text-display)/1.1 var(--sg-font-title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 0; }
+.h1 { font: 700 var(--sg-text-h1)/1.2 var(--sg-font-title); letter-spacing: -0.025em; margin: 0; }
+.h2 { font: 600 var(--sg-text-h2)/1.4 var(--sg-font-body); letter-spacing: -0.01em; margin: 0; }
+.h3 { font: 600 var(--sg-text-h3)/1.5 var(--sg-font-body); letter-spacing: -0.01em; margin: 0; }
+.lead { font: 400 var(--sg-text-h3)/1.6 var(--sg-font-body); letter-spacing: -0.01em; color: var(--sg-text-mute); margin: var(--sg-space-2) 0 0; max-width: 816px; }
 .body { margin: var(--sg-space-2) 0 0; max-width: 720px; color: var(--sg-text-mute); }
 .body strong { color: var(--sg-text); font-weight: 600; }
 .cap { font: 500 var(--sg-text-caption)/1.5 var(--sg-font-body); letter-spacing: 0.01em; color: var(--sg-text-mute); }
@@ -84,7 +84,7 @@ a.card .go { margin-top: var(--sg-space-3); font: 600 var(--sg-text-caption)/1.5
 .swatch .face { aspect-ratio: 5 / 4; display: grid; place-items: center; position: relative; }
 .swatch .face .sd-mark { width: 168px; }
 .swatch .meta { padding: var(--sg-space-2); background: var(--sg-surface); }
-.face.f-light { background: #F7F8FA; }  /* 밝은 배경 견본 = Snow (베이지 폐기 2026-12-10) */
+.face.f-light { background: #FFFFFF; box-shadow: inset 0 0 0 1px #E6E6E7; }  /* 밝은 배경 견본 = 캔버스 (v2.5) */
 .face.f-royal { background: #0D21A5; }
 .face.f-night { background: #0D0D0F; }
 .face.f-ink   { background: #1A1A1A; }
@@ -157,10 +157,10 @@ pre.code {
   .top { height: auto; padding: var(--sg-space-2); flex-wrap: wrap; }
   .top nav { flex-wrap: wrap; }
   .g2, .g3, .g4 { grid-template-columns: 1fr; }
-  .display { font-size: 44px; }
-  .h1 { font-size: 34px; }
-  .h2 { font-size: 26px; }
-  .h3, .lead { font-size: 20px; }
+  .display { font-size: 36px; }
+  .h1 { font-size: 28px; }
+  .h2 { font-size: 18px; }
+  .h3, .lead { font-size: 16px; }
   .cap, .kicker { font-size: 13px; }
   .sec { padding: var(--sg-space-3) 0; }
   .hero { padding: var(--sg-space-3) 0 var(--sg-space-2); }

@@ -49,13 +49,13 @@
     el.className = 'top';
     el.innerHTML =
       '<a class="home" href="index.html"><span class="sd-mark"></span>' +
-      '<span><b>SEOLDI GRAPHICS</b><br><span>Design System · v2.0</span></span></a>' +
+      '<span><b>SEOLDI GRAPHICS</b><br><span>Design System · v2.5</span></span></a>' +
       '<nav aria-label="브랜드 시스템">' + links +
       '<button class="theme-btn" type="button" data-theme-btn></button></nav>';
   }
   function drawFoot(el) {
     el.className = 'foot';
-    el.innerHTML = '<span>설디그래픽스 브랜드 시스템 · 원본 <code>seoldi-Branding/brand-tokens.css</code> v2.0 · 2026-12-10</span>' +
+    el.innerHTML = '<span>설디그래픽스 브랜드 시스템 · 원본 <code>seoldi-Branding/brand-tokens.css</code> v2.5 · 2026-12-12</span>' +
       '<span class="sd-mark"></span>';
   }
   function syncBtn() {

@@ -1,5 +1,10 @@
 /* =============================================================
-   SEOLDI GRAPHICS — Brand Design Tokens v2.1 (2026-12-12)
+   SEOLDI GRAPHICS — Brand Design Tokens v2.5 (2026-12-12)
+
+   v2.5 (2026-12-12) — 라이트 VEED 결 + 컴팩트 타입 스케일
+   - 라이트: 99% 무채색(캔버스 #FFFFFF · 웜미스트 #F2F1F0 · 헤어라인 #E6E6E7 · 카본 #0C0A09) + 라임 점화 1곳.
+     라이트 화면에서 코발트·연보라 등 다른 유채색은 쓰지 않는다. 차트는 --sg-chart-1~5(무채색+그린)만.
+   - 타입: Paperlogy 체급 보정 — H1 40 · KPI 48 · H2/카드 제목 20(Pretendard 600) · 본문 16 · 캡션 12.
    사용법: <link rel="stylesheet" href="brand-tokens.css">
           또는 프로젝트 CSS 상단에 @import 후 var(--sg-*) 사용
 
@@ -50,6 +55,21 @@
   --sg-slate:     #5E6472;   /* 라이트 보조 글자 */
   --sg-cobalt:    #1638B8;   /* 라이트 강조·채우기·기본형 S(화면) */
   --sg-orange-lt: #D9480F;   /* (12-10 오전 라이트 오렌지 — #E03E1A로 교체) */
+  /* v2.5 라이트 (VEED 결, 2026-12-12) — Snow·Graphite·Slate·Cobalt는 라이트 역할에서 빠짐 */
+  --sg-canvas:    #FFFFFF;   /* 라이트 캔버스(배경·기본 카드) */
+  --sg-mist:      #F2F1F0;   /* 웜미스트 — 보조 카드·면·트랙 */
+  --sg-hairline:  #E6E6E7;   /* 1px 테두리·구분선 */
+  --sg-carbon:    #0C0A09;   /* 제목·본문 (캔버스 위 19.6:1) */
+  --sg-carbon-2:  #444446;   /* 보조 글자 (9.9:1) */
+  --sg-carbon-3:  #71737A;   /* 흐린 글자·캡션 (4.7:1) */
+  --sg-forest:    #083300;   /* 포레스트 잉크 — 강조 글자·활성 테두리·아이콘 선 (14.9:1) */
+  --sg-mint:      #E6FFC8;   /* 민트 미스트 — 선택된 행·배지·소프트 하이라이트 면 */
+  /* 라이트 차트 5단계 — 무채색+그린 안에서만 위계 (필요하면 라임/민트 1칸만 강조) */
+  --sg-chart-1:   #0C0A09;
+  --sg-chart-2:   #083300;
+  --sg-chart-3:   #444446;
+  --sg-chart-4:   #9E9E9E;
+  --sg-chart-5:   #D6D8D4;
 
   /* ── 2. 역할 토큰 — 다크(기본) ─────────────────────────── */
   --sg-bg:          var(--sg-night);
@@ -63,6 +83,9 @@
   --sg-hot:         var(--sg-lime);       /* 포인트 — 강조 단어·점·아이콘·CTA 테두리 (Night 위 16.4:1) */
   --sg-hot-fill:    var(--sg-lime);       /* 솔리드 포인트 버튼·배지 면 */
   --sg-on-hot:      var(--sg-on-lime);    /* 그 위 글자 */
+  --sg-surface-2:   #1C1C21;              /* 보조 면 (v2.5) */
+  --sg-text-2:      #C9C4BB;              /* 보조 글자 (v2.5) */
+  --sg-hot-soft:    rgba(200,255,0,.12);  /* 소프트 하이라이트 면 (v2.5) */
   --sg-logo-s:      var(--sg-electric);   /* 반전형(다크) — 확정. Royal 배경 위 반전형은 Peri 그대로 */
   --sg-logo-d:      var(--sg-cream);
   --sg-logo-bang:   var(--sg-orange);     /* (안 씀 — 로고는 SVG 파일 색 그대로, 2026-12-10) */
@@ -75,12 +98,13 @@
   --sg-font-code:  'D2Coding', ui-monospace, SFMono-Regular, Menlo, monospace;                /* 코드만 */
 
   /* ── 4. 글자 크기 — 6단계 밖으로 나가지 않는다 (코드 14만 예외) ── */
-  --sg-text-display: 96px;   /* Paperlogy 700 · 행간 1.05 · 자간 -0.03em  (모바일 44) */
-  --sg-text-h1:      64px;   /* Paperlogy 700 · 1.10 · -0.025em          (모바일 34) */
-  --sg-text-h2:      40px;   /* Paperlogy 600 · 1.20 · -0.02em           (모바일 26) */
-  --sg-text-h3:      24px;   /* Paperlogy 600 · 1.40 · -0.01em           (모바일 20) */
-  --sg-text-body:    16px;   /* Pretendard 400/600 · 1.70 · -0.01em */
-  --sg-text-caption: 12px;   /* Pretendard 500 · 1.50 · +0.01em          (모바일 13) */
+  /* v2.5 컴팩트·에디토리얼 스케일 (2026-12-12) — Paperlogy가 자폭·두께가 커서 한 체급씩 낮춤. 1920 데스크톱·덱 기준 */
+  --sg-text-display: 48px;   /* KPI 빅넘버 · Paperlogy 700 · 1.10 · -0.02em · tabular-nums (44~52, 모바일 36) */
+  --sg-text-h1:      40px;   /* 페이지·슬라이드 대제목 · Paperlogy 700 · 1.20 · -0.025em (36~40, 모바일 28) */
+  --sg-text-h2:      20px;   /* 섹션·카드 제목 · Pretendard 600 · 1.40 · -0.01em (18~20, 모바일 18) */
+  --sg-text-h3:      18px;   /* 작은 제목·리드 · Pretendard 600 · 1.50 · -0.01em (모바일 16) */
+  --sg-text-body:    16px;   /* 본문 · Pretendard 400/500 · 1.70 · -0.01em (15~16) */
+  --sg-text-caption: 12px;   /* 캡션·마이크로 라벨 · Pretendard 500 · 1.50 · +0.01em (12~13, 모바일 13) */
   --sg-text-code:    14px;   /* D2Coding 400 · 1.60 · 0 — 유일한 예외 */
 
   /* ── 5. 간격 — 네 단계만 ─────────────────────────────────── */
@@ -112,19 +136,22 @@
 }
 
 /* ── 역할 토큰 — 라이트 (공공기관·문서·인쇄용 선택 모드) ───── */
-/* 2026-12-10 모던 IT 개편: 베이지(Cream) 라이트 폐기 → 쿨 스노우 화이트. 대비는 Snow 배경 기준 */
+/* v2.5 (2026-12-12) VEED 결: 99% 무채색 + 라임 점화 1곳. 코발트·연보라 등 다른 유채색 금지. 대비는 캔버스 #FFFFFF 기준 */
 [data-theme="light"] {
-  --sg-bg:          var(--sg-snow);       /* #F7F8FA */
-  --sg-surface:     var(--sg-white);      /* 카드는 순백 + 1px 선으로 분리 */
-  --sg-line:        var(--sg-snow-line);  /* #E2E5EC */
-  --sg-text:        var(--sg-graphite);   /* 17.5:1 */
-  --sg-text-mute:   var(--sg-slate);      /* 5.6:1 */
-  --sg-accent:      var(--sg-cobalt);     /* 8.6:1 */
-  --sg-accent-fill: var(--sg-cobalt);     /* 흰 글자 9.2:1 */
+  --sg-bg:          var(--sg-canvas);     /* #FFFFFF */
+  --sg-surface:     var(--sg-canvas);     /* 기본 카드 = 흰 면 + 헤어라인 */
+  --sg-surface-2:   var(--sg-mist);       /* 보조 카드·면·트랙 #F2F1F0 */
+  --sg-line:        var(--sg-hairline);   /* #E6E6E7 */
+  --sg-text:        var(--sg-carbon);     /* 19.6:1 */
+  --sg-text-2:      var(--sg-carbon-2);   /* 9.9:1 */
+  --sg-text-mute:   var(--sg-carbon-3);   /* 4.7:1 */
+  --sg-accent:      var(--sg-forest);     /* 링크·강조 글자·활성 테두리 14.9:1 */
+  --sg-accent-fill: var(--sg-carbon);     /* 일반 버튼·채우기 (흰 글자) */
   --sg-on-accent:   var(--sg-white);
-  --sg-hot:         var(--sg-lime-deep);  /* 라이트에서는 강조 글자·선을 딥 그린으로 (Snow 위 6.7:1). 라임 글자·선 금지 */
-  --sg-hot-fill:    var(--sg-lime);       /* 솔리드 라임 버튼·배지·점만 (검정 글자) */
-  --sg-on-hot:      var(--sg-on-lime);
+  --sg-hot:         var(--sg-forest);     /* 강조 글자·선·아이콘 — 라임 글자·선 금지 */
+  --sg-hot-fill:    var(--sg-lime);       /* 라임 스파크 — 화면당 핵심 CTA·활성 상태 1곳만 */
+  --sg-on-hot:      var(--sg-forest);     /* 라임 면 위 글자 (#0C0A09도 가능) */
+  --sg-hot-soft:    var(--sg-mint);       /* 선택된 행·배지·소프트 하이라이트 */
   --sg-logo-s:      var(--sg-royal);      /* 기본형 — 브랜드 원본 고정 (2026-12-10) */
   --sg-logo-d:      var(--sg-ink);
   --sg-logo-bang:   var(--sg-orange);     /* (안 씀) */
