@@ -59,10 +59,10 @@
   --sg-canvas:    #FFFFFF;   /* 라이트 캔버스(배경·기본 카드) */
   --sg-mist:      #F2F1F0;   /* 웜미스트 — 보조 카드·면·트랙 */
   --sg-hairline:  #E6E6E7;   /* 1px 테두리·구분선 */
-  --sg-carbon:    #0C0A09;   /* 제목·본문 (캔버스 위 19.6:1) */
-  --sg-carbon-2:  #444446;   /* 보조 글자 (9.9:1) */
-  --sg-carbon-3:  #71737A;   /* 흐린 글자·캡션 (4.7:1) */
-  --sg-forest:    #083300;   /* 포레스트 잉크 — 강조 글자·활성 테두리·아이콘 선 (14.9:1) */
+  --sg-carbon:    #0C0A09;   /* 제목·본문 (캔버스 위 19.8:1) */
+  --sg-carbon-2:  #444446;   /* 보조 글자 (9.7:1) */
+  --sg-carbon-3:  #71737A;   /* 흐린 글자·캡션 (캔버스 4.7:1 · 웜미스트 4.2:1 — 미스트 위 본문 글자로 쓰지 않음) */
+  --sg-forest:    #083300;   /* 포레스트 잉크 — 강조 글자·활성 테두리·아이콘 선 (14.2:1) */
   --sg-mint:      #E6FFC8;   /* 민트 미스트 — 선택된 행·배지·소프트 하이라이트 면 */
   /* 라이트 차트 5단계 — 무채색+그린 안에서만 위계 (필요하면 라임/민트 1칸만 강조) */
   --sg-chart-1:   #0C0A09;
@@ -142,10 +142,10 @@
   --sg-surface:     var(--sg-canvas);     /* 기본 카드 = 흰 면 + 헤어라인 */
   --sg-surface-2:   var(--sg-mist);       /* 보조 카드·면·트랙 #F2F1F0 */
   --sg-line:        var(--sg-hairline);   /* #E6E6E7 */
-  --sg-text:        var(--sg-carbon);     /* 19.6:1 */
-  --sg-text-2:      var(--sg-carbon-2);   /* 9.9:1 */
+  --sg-text:        var(--sg-carbon);     /* 19.8:1 */
+  --sg-text-2:      var(--sg-carbon-2);   /* 9.7:1 */
   --sg-text-mute:   var(--sg-carbon-3);   /* 4.7:1 */
-  --sg-accent:      var(--sg-forest);     /* 링크·강조 글자·활성 테두리 14.9:1 */
+  --sg-accent:      var(--sg-forest);     /* 링크·강조 글자·활성 테두리 14.2:1 */
   --sg-accent-fill: var(--sg-carbon);     /* 일반 버튼·채우기 (흰 글자) */
   --sg-on-accent:   var(--sg-white);
   --sg-hot:         var(--sg-forest);     /* 강조 글자·선·아이콘 — 라임 글자·선 금지 */
