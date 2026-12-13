@@ -22,18 +22,18 @@
 
   <section class="sec">
     <div class="g3">
-      <a class="card" href="decks/2026-12-12_roi-sim/deck.html">
+      <a class="card dk-card" href="decks/2026-12-12_roi-sim/deck.html">
         <img class="dk-thumb" src="decks/2026-12-12_roi-sim/thumb.webp?v=1" width="960" height="540" alt="ROI 시뮬레이션 덱 첫 장" loading="lazy">
         <p class="cap">템플릿 · 2026-12-12</p>
         <h2 class="h3">인터랙티브 제안 · ROI 시뮬레이션</h2>
-        <p class="body">3장. 흐름·KPI → 금액 구성(막대 ↔ 100칸) → 레버 3개 ROI 시뮬레이터. 라이트 · 1920×1080 · 사방 144 · 머리줄·바닥줄 48. ← → 키로 넘깁니다.</p>
+        <p class="body">레버 3개로 절감액을 바로 계산하는 제안 덱<br>3장 · 라이트</p>
         <p class="go">덱 열기 →</p>
       </a>
-      <a class="card" href="decks/2026-12-09_ax-cases/deck.html">
+      <a class="card dk-card" href="decks/2026-12-09_ax-cases/deck.html">
         <img class="dk-thumb" src="decks/2026-12-09_ax-cases/thumb.webp?v=1" width="960" height="540" alt="AX 사례 덱 표지" loading="lazy">
         <p class="cap">다크 · 2026-12-09</p>
         <h2 class="h3">AX 사례 덱</h2>
-        <p class="body">표지 · 사례 4장 · 마무리, 6장. 다크 · 1920×1080 · 사방 144 · 머리줄·바닥줄 48. ← → 키로 넘깁니다.</p>
+        <p class="body">실제 운영 중인 1인 스튜디오의 AX 사례 4건<br>6장 · 다크</p>
         <p class="go">덱 열기 →</p>
       </a>
       <div class="card soon">
@@ -65,7 +65,9 @@
 <footer data-foot></footer>
 <!-- 덱 모달: 카드 → 16:9 무대로 가운데 띄움 (2026-12-13) -->
 <style>
-.dk-thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--sg-line); margin: 0 0 24px; }
+.dk-card { padding: 0 32px 32px; overflow: hidden; }
+.dk-thumb { display: block; width: calc(100% + 64px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 -32px 24px; border-bottom: 1px solid var(--sg-line); }  /* 카드 위쪽을 꽉 채움 */
+@media (max-width: 768px) { .dk-card { padding: 0 24px 24px; } .dk-thumb { width: calc(100% + 48px); margin: 0 -24px 20px; } }
 .dk { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(12,10,9,.82); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
 .dk[hidden] { display: none; }
 .dk.on { opacity: 1; }
