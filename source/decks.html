@@ -17,7 +17,7 @@
   <section class="hero">
     <p class="kicker">04 · DECKS</p>
     <h1 class="h1">슬라이드 덱 템플릿</h1>
-    <p class="lead">정리된 덱 템플릿을 모아 둡니다. 카드를 누르면 덱이 열립니다.</p>
+    <p class="lead">정리된 덱 템플릿을 모아 둡니다. 카드를 누르면 덱이 이 화면 위에 열립니다.</p>
   </section>
 
   <section class="sec">
@@ -61,5 +61,47 @@
 </main>
 
 <footer data-foot></footer>
+<!-- 덱 모달: 카드 → 16:9 무대로 가운데 띄움 (2026-12-13) -->
+<style>
+.dk { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(12,10,9,.82); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
+.dk[hidden] { display: none; }
+.dk.on { opacity: 1; }
+.dk__box { --w: min(1600px, calc(100vw - 96px), calc((100vh - 128px) * 16 / 9)); width: var(--w); height: calc(var(--w) * 9 / 16); background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.45); transform: translateY(8px); transition: transform .25s ease; }
+.dk.on .dk__box { transform: none; }
+.dk__box iframe { display: block; width: 100%; height: 100%; border: 0; }
+.dk__bar { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; }
+.dk__bar a, .dk__bar button { height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,.24); background: rgba(12,10,9,.6); color: #fff; font: 500 13px/38px var(--sg-font-body, Pretendard, sans-serif); text-decoration: none; cursor: pointer; }
+.dk__bar button { width: 40px; padding: 0; font-size: 18px; }
+.dk__bar a:hover, .dk__bar button:hover { background: #fff; color: #0C0A09; }
+@media (max-width: 768px) { .dk__box { --w: calc(100vw - 32px); } }
+</style>
+<div class="dk" id="dk" hidden role="dialog" aria-modal="true" aria-label="덱 보기">
+  <div class="dk__bar"><a id="dkNew" href="#" target="_blank" rel="noopener">새 창으로 ↗</a><button type="button" id="dkClose" aria-label="닫기">×</button></div>
+  <div class="dk__box"><iframe id="dkFrame" title="덱" allowfullscreen></iframe></div>
+</div>
+<script>
+(function () {
+  var dk = document.getElementById('dk'), fr = document.getElementById('dkFrame'), nw = document.getElementById('dkNew'), last = null;
+  function open(href, a) {
+    last = a; fr.src = href; nw.href = href; dk.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { dk.classList.add('on'); });
+    fr.onload = function () { try { fr.contentWindow.focus(); } catch (e) {} };   // ← → 키가 덱으로 가게
+  }
+  function close() {
+    dk.classList.remove('on'); document.documentElement.style.overflow = '';
+    setTimeout(function () { dk.hidden = true; fr.src = 'about:blank'; }, 250);
+    if (last) last.focus();
+  }
+  document.querySelectorAll('a.card[href*="deck"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;   // 새 탭 열기는 그대로
+      e.preventDefault(); open(a.getAttribute('href'), a);
+    });
+  });
+  dk.addEventListener('click', function (e) { if (e.target === dk) close(); });
+  document.getElementById('dkClose').addEventListener('click', close);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dk.hidden) close(); });
+})();
+</script>
 </body>
 </html>
