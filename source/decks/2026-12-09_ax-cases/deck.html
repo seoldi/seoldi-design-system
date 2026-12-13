@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AX 사례 4장 — 설디그래픽스 (덱)</title>
+<!--
+  AX 사례 덱 — 한 파일 · iframe 없음 · 공통 CSS 한 블록 (2026-12-09, career-inbox deck-single-css)
+  고치는 법: 장 하나를 고칠 땐 그 <section data-slide="n">과 아래 "장별" CSS의 [data-slide="n"] 규칙만 본다.
+  공통 값(여백·색·굵기)은 :root 변수 한 곳.  --num-w = display-number 굵기 (미정, 700 임시)
+  폰트: local() → ../assets/fonts/ (외부 요청 없음)
+  조작: → · Space · PageDown · 클릭 = 다음 / ← · PageUp = 이전 / R = 이 장 모션 다시 / G = 격자 / H = 장 번호(여백 밖이라 기본 숨김) / #3 = 3번째 장 / ?static = 모션 끔
+  인쇄: 인쇄용 CSS 포함(@page 1920×1080, 장마다 한 쪽, 모션 끔) — 렌더는 아직 하지 않음
+-->
+<style>
+/* ── 폰트 ── */
+@font-face { font-family: 'Paperlogy'; font-weight: 600; src: local('Paperlogy SemiBold'), url('../../fonts/Paperlogy-6SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Paperlogy'; font-weight: 700; src: local('Paperlogy Bold'), url('../../fonts/Paperlogy-7Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard Variable'; font-weight: 100 900; src: local('Pretendard Variable'), url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2') format('woff2-variations'); }
+
+/* ── 공통 변수 ── */
+:root {
+  --royal: #0D21A5;
+  --royal-hi: #3346d6;
+  --orange: #F97316;
+  --bg: #0d0d0f;
+  --card: #16161A;
+  --card-bd: #2A2A2A;
+  --t1: #F5F0E8;
+  --t2: rgba(245,240,232,.62);
+  --t3: rgba(245,240,232,.34);
+  --f-head: 'Paperlogy', 'Pretendard Variable', sans-serif;
+  --f-body: 'Pretendard Variable', sans-serif;
+  --f-en: 'Pretendard Variable', sans-serif;  /* Montserrat 폐기(2026-12-10) → Pretendard */
+  --m: 144px;
+  --bar: 48px;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --line: rgba(245,240,232,.12);
+  --num-w: 700;
+}
+
+/* ── 덱 틀 ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+.slide { opacity: 0; pointer-events: none; transition: opacity .32s ease; }
+.slide.cur { opacity: 1; }
+.hud { position: fixed; right: 16px; bottom: 12px; font: 500 12px/1 'Pretendard Variable', sans-serif; color: rgba(245,240,232,.34); font-variant-numeric: tabular-nums; z-index: 9; pointer-events: none; display: none; }
+body.showhud .hud { display: block; }
+
+/* ── 공통 (모든 장) ── */
+.slide[data-slide]:not(#_) { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--bg); color: var(--t1); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+.slide[data-slide] .kicker { position: absolute; left: var(--m); top: calc(var(--bar) + 2px); font: 600 13px/1 var(--f-en); letter-spacing: -.01em; color: rgba(245,240,232,.42); }
+.slide[data-slide] .kicker i { font: italic 400 13px/1 Georgia, 'Times New Roman', serif; color: var(--t3); margin-left: 6px; }
+.slide[data-slide] .badge { position: absolute; right: var(--m); top: calc(var(--bar) + 2px); font: 600 13px/1 var(--f-en); letter-spacing: .04em; color: var(--t3); font-variant-numeric: tabular-nums; }
+.slide[data-slide] .foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--bar); height: 32px; display: flex; justify-content: space-between; align-items: flex-end; font: 500 12px/1.5 var(--f-body); letter-spacing: .01em; color: rgba(245,240,232,.36); }
+.slide[data-slide] .logo { display: block; height: 24px; width: auto; opacity: .5; }
+.slide[data-slide].on .s { opacity: 1; transform: none; }
+.slide[data-slide]:not(#_) > :not(.kicker):not(.badge):not(.foot):not(.rule) { translate: 0 48px; }
+.slide[data-slide] .rule { position: absolute; left: var(--m); width: 1632px; height: 1px; background: rgba(245,240,232,.05); }
+.slide[data-slide] .rule.t { top: 88px; }
+.slide[data-slide] .rule.b { bottom: 88px; }
+.slide[data-slide] .gridov { position: absolute; inset: 0; pointer-events: none; display: none; }
+.showgrid .slide[data-slide] .gridov { display: block; }
+.slide[data-slide] .gridov::before { content: ''; position: absolute; left: 144px; top: 144px; width: 1632px; height: 792px; background: repeating-linear-gradient(90deg, rgba(249,115,22,.10) 0 114px, transparent 114px 138px); outline: 1px solid rgba(249,115,22,.5); }
+.slide[data-slide] .gridov::after { content: ''; position: absolute; left: 144px; top: 144px; width: 1632px; height: 792px; background: repeating-linear-gradient(180deg, rgba(51,70,214,.16) 0 112px, transparent 112px 136px); }
+.slide[data-slide] .head { position: absolute; left: var(--m); top: 184px; width: 1218px; font: 600 40px/1.2 var(--f-head); letter-spacing: -.02em; white-space: nowrap; }
+.slide[data-slide] .head em { font-style: normal; color: var(--orange); }
+.slide[data-slide] .badge b { color: rgba(245,240,232,.52); font-weight: 700; }
+.slide[data-slide] .num .unit { font: 700 64px/1 var(--f-head); letter-spacing: -.025em; color: var(--t2); margin-left: 24px; }
+.slide[data-slide] .desc h3 { font: 600 24px/1.4 var(--f-head); letter-spacing: -.01em; }
+.slide[data-slide] .desc p { margin-top: 8px; font: 400 16px/1.7 var(--f-body); letter-spacing: -.01em; color: var(--t2); }
+
+/* ── 장별 — [data-slide="n"] 안에서만 ── */
+
+/* 1 표지 */
+.slide[data-slide="1"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
+.slide[data-slide="1"] .glow { position: absolute; left: 1054px; top: 224px; width: 640px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(249,115,22,.55), rgba(249,115,22,.16) 55%, transparent); filter: blur(40px); opacity: 0; transform: scale(.6); transition: opacity 1.4s var(--ease), transform 1.6s var(--ease); pointer-events: none; }
+.slide[data-slide="1"].on .glow { opacity: 1; transform: none; }
+.slide[data-slide="1"] .core { position: absolute; left: 1362px; top: 392px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #FFF6EA 0 30%, #F97316 70%); box-shadow: 0 0 24px 8px rgba(249,115,22,.6); opacity: 0; transition: opacity .6s var(--ease); }
+.slide[data-slide="1"].on .core { opacity: 1; }
+.slide[data-slide="1"] .ray { position: absolute; left: var(--m); top: 403px; width: 1632px; height: 2px; background: linear-gradient(90deg, transparent, rgba(249,115,22,.10) 35%, rgba(255,200,150,.55) 75.4%, rgba(249,115,22,.10) 92%, transparent); transform: scaleX(0); transform-origin: 75.4% 50%; transition: transform 1.2s var(--ease) .3s; }
+.slide[data-slide="1"].on .ray { transform: scaleX(1); }
+.slide[data-slide="1"] .title { position: absolute; left: var(--m); bottom: 280px; width: 1080px; }
+.slide[data-slide="1"] .title h1 { font: 700 64px/1.1 var(--f-head); letter-spacing: -.025em; }
+.slide[data-slide="1"] .title p { margin-top: 24px; font: 600 24px/1.4 var(--f-head); letter-spacing: -.01em; color: var(--t2); }
+.slide[data-slide="1"] .s { opacity: 0; transform: translateY(16px); transition: opacity .48s var(--ease), transform .48s var(--ease); transition-delay: calc(var(--i) * 46ms); }
+.slide[data-slide="1"].static .s, .slide[data-slide="1"].static .glow, .slide[data-slide="1"].static .core, .slide[data-slide="1"].static .ray { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide[data-slide="1"] .s, .slide[data-slide="1"] .glow, .slide[data-slide="1"] .core, .slide[data-slide="1"] .ray { transition: none !important; } }
+.slide[data-slide="1"] .s { transition-delay: calc(var(--i) * 46ms + 500ms); }
+
+/* 2 사례 01 */
+.slide[data-slide="2"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 66% 46%, #000 10%, transparent 72%); mask-image: radial-gradient(ellipse at 66% 46%, #000 10%, transparent 72%); }
+.slide[data-slide="2"] .glow { position: absolute; left: 980px; top: 120px; width: 760px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, rgba(51,70,214,.42), rgba(13,33,165,.18) 55%, transparent); filter: blur(60px); pointer-events: none; }
+.slide[data-slide="2"] .num { position: absolute; left: var(--m); top: 253px; height: 576px; font: var(--num-w) 576px/576px var(--f-head); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slide[data-slide="2"] .days { position: absolute; left: 972px; top: 280px; display: grid; grid-template-columns: repeat(7, 16px); column-gap: 24px; font: 500 12px/1 var(--f-body); color: var(--t3); text-align: center; }
+.slide[data-slide="2"] .days span { width: 16px; display: flex; justify-content: center; }
+.slide[data-slide="2"] .dots { position: absolute; left: 972px; top: 312px; display: grid; grid-template-columns: repeat(7, 16px); grid-auto-rows: 16px; gap: 24px; }
+.slide[data-slide="2"] .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--t1); background: var(--t1); transition: background .42s var(--ease), border-color .42s var(--ease); transition-delay: calc(var(--d) * 22ms + 700ms); }
+.slide[data-slide="2"].on .dot { background: transparent; border-color: var(--t3); }
+.slide[data-slide="2"] .legend { position: absolute; left: 1248px; top: 312px; font: 500 16px/1.7 var(--f-body); color: var(--t2); }
+.slide[data-slide="2"] .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.slide[data-slide="2"] .legend .a { background: var(--t1); border: 2px solid var(--t1); }
+.slide[data-slide="2"] .legend .b { border: 2px solid var(--t3); }
+.slide[data-slide="2"] .legend small { display: block; margin-top: 8px; font: 500 12px/1.5 var(--f-body); color: var(--t3); }
+.slide[data-slide="2"] .desc { position: absolute; left: 972px; bottom: 304px; width: 804px; }
+.slide[data-slide="2"] .s { opacity: 0; transform: translateY(16px); transition: opacity .48s var(--ease), transform .48s var(--ease); transition-delay: calc(var(--i) * 46ms); }
+.slide[data-slide="2"].static .s, .slide[data-slide="2"].static .dot { transition: none !important; }
+
+/* 3 사례 02 */
+.slide[data-slide="3"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
+.slide[data-slide="3"] .glow { position: absolute; left: 1004px; top: 300px; width: 640px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(249,115,22,.46), rgba(249,115,22,.14) 60%, transparent); filter: blur(48px); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
+.slide[data-slide="3"].lit .glow { opacity: 1; }
+.slide[data-slide="3"] .tablewrap { position: absolute; left: var(--m); top: 312px; width: 720px; perspective: 1600px; perspective-origin: 0 50%; }
+.slide[data-slide="3"] .table { transform: rotateY(16deg) rotateX(4deg); transform-origin: 0 50%; background: var(--card); border: 1px solid var(--card-bd); border-radius: 16px; overflow: hidden; }
+.slide[data-slide="3"] .tr { display: grid; grid-template-columns: 216px 1fr 1fr; align-items: center; height: 64px; padding: 0 24px; border-top: 1px solid var(--card-bd); }
+.slide[data-slide="3"] .tr.th { height: 48px; border-top: 0; font: 600 12px/1 var(--f-en); letter-spacing: .08em; color: var(--t3); }
+.slide[data-slide="3"] .tr span:first-child { font: 500 16px/1 var(--f-body); color: var(--t2); }
+.slide[data-slide="3"] .tr.th span:first-child { font: inherit; color: inherit; }
+.slide[data-slide="3"] .v { font: 600 24px/1 var(--f-head); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.slide[data-slide="3"] .v.old { color: var(--t3); }
+.slide[data-slide="3"] .tr.hi { background: var(--royal); }
+.slide[data-slide="3"] .tr.hi span:first-child { color: var(--t1); }
+.slide[data-slide="3"] .tr.hi .v.old { color: rgba(245,240,232,.55); }
+.slide[data-slide="3"] .note { position: absolute; left: var(--m); top: 584px; font: 500 12px/1.5 var(--f-body); color: var(--t3); }
+.slide[data-slide="3"] .label { position: absolute; left: 972px; top: 280px; font: 500 16px/1.7 var(--f-body); color: var(--t2); }
+.slide[data-slide="3"] .num { position: absolute; left: 972px; top: 304px; height: 320px; font: var(--num-w) 320px/320px var(--f-head); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--t1); }
+.slide[data-slide="3"] .was { position: absolute; left: 972px; top: 616px; font: 500 16px/1.7 var(--f-body); color: var(--t3); font-variant-numeric: tabular-nums; }
+.slide[data-slide="3"] .desc { position: absolute; left: var(--m); bottom: 280px; width: 1632px; }
+.slide[data-slide="3"] .s { opacity: 0; transform: translateY(16px); transition: opacity .48s var(--ease), transform .48s var(--ease); transition-delay: calc(var(--i) * 46ms); }
+.slide[data-slide="3"] .late { transition-delay: 1500ms; }
+.slide[data-slide="3"].static .s, .slide[data-slide="3"].static .glow { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide[data-slide="3"] .s, .slide[data-slide="3"] .glow { transition: none !important; } }
+
+/* 4 사례 03 */
+.slide[data-slide="4"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
+.slide[data-slide="4"] .glow { position: absolute; left: 640px; top: 240px; width: 820px; height: 480px; border-radius: 50%; background: radial-gradient(closest-side, rgba(51,70,214,.30), rgba(13,33,165,.12) 55%, transparent); filter: blur(60px); pointer-events: none; }
+.slide[data-slide="4"] .list { position: absolute; left: var(--m); top: 280px; width: 1632px; }
+.slide[data-slide="4"] .row { display: grid; grid-template-columns: 390px 114px 666px 390px; column-gap: 24px; align-items: center; height: 64px; border-top: 1px solid var(--card-bd); }
+.slide[data-slide="4"] .row:last-child { border-bottom: 1px solid var(--card-bd); }
+.slide[data-slide="4"] .cat { font: 500 16px/1 var(--f-body); color: var(--t1); }
+.slide[data-slide="4"] .cat b { display: inline-block; width: 24px; font: 700 12px/1 var(--f-en); letter-spacing: .04em; color: var(--t3); }
+.slide[data-slide="4"] .cnt { font: 600 24px/1 var(--f-head); letter-spacing: -.01em; text-align: right; font-variant-numeric: tabular-nums; }
+.slide[data-slide="4"] .cells { display: grid; grid-template-columns: repeat(15, 36px); column-gap: 8px; }
+.slide[data-slide="4"] .c { width: 36px; height: 36px; border-radius: 4px; border: 1px solid rgba(245,240,232,.07); }
+.slide[data-slide="4"] .c.f { background: rgba(245,240,232,.08); border-color: transparent; transition: background .3s var(--ease); transition-delay: calc(var(--k) * 18ms + 500ms); }
+.slide[data-slide="4"].on .c.f { background: var(--t1); }
+.slide[data-slide="4"] .ex { font: 400 16px/1 var(--f-body); color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide[data-slide="4"] .total { position: absolute; left: var(--m); bottom: 280px; font: 700 96px/1 var(--f-head); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.slide[data-slide="4"] .total small { font: 600 40px/1 var(--f-head); color: var(--t2); margin-left: 16px; letter-spacing: -.02em; }
+.slide[data-slide="4"] .desc { position: absolute; left: 558px; bottom: 280px; width: 1218px; }
+.slide[data-slide="4"] .s { opacity: 0; transform: translateY(16px); transition: opacity .48s var(--ease), transform .48s var(--ease); transition-delay: calc(var(--i) * 46ms); }
+.slide[data-slide="4"] .late { transition-delay: 1600ms; }
+.slide[data-slide="4"].static .s, .slide[data-slide="4"].static .c { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide[data-slide="4"] .s, .slide[data-slide="4"] .c { transition: none !important; } }
+
+/* 5 사례 04 */
+.slide[data-slide="5"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
+.slide[data-slide="5"] .cards { position: absolute; left: var(--m); top: 280px; width: 1632px; height: 248px; display: grid; grid-template-columns: repeat(8, 1fr); column-gap: 24px; }
+.slide[data-slide="5"] .card { position: relative; background: var(--card); border: 1px solid var(--card-bd); border-radius: 12px; padding: 24px; }
+.slide[data-slide="5"] .card > :not(.stamp) { transition: opacity .4s var(--ease); }
+.slide[data-slide="5"] .card.x > :not(.stamp) { opacity: .38; }
+.slide[data-slide="5"] .card .no { font: 600 12px/1 var(--f-en); letter-spacing: .08em; color: var(--t3); }
+.slide[data-slide="5"] .card .ph { margin-top: 16px; width: 64px; height: 64px; border-radius: 8px; border: 1px dashed rgba(245,240,232,.18); }
+.slide[data-slide="5"] .card .ln { margin-top: 16px; height: 8px; border-radius: 4px; background: rgba(245,240,232,.12); }
+.slide[data-slide="5"] .card .ln.s2 { margin-top: 8px; width: 64%; }
+.slide[data-slide="5"] .stamp { position: absolute; left: 24px; bottom: 24px; font: 600 12px/1 var(--f-body); letter-spacing: .04em; color: var(--t1); padding: 6px 8px; border: 1px solid rgba(245,240,232,.5); border-radius: 4px; opacity: 0; transition: opacity .3s var(--ease); }
+.slide[data-slide="5"] .card.x .stamp { opacity: 1; }
+.slide[data-slide="5"] .strike { position: absolute; left: var(--m); top: 400px; width: 1632px; height: 8px; border-radius: 4px; background: var(--orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s linear .6s; }
+.slide[data-slide="5"].on .strike { transform: scaleX(1); }
+.slide[data-slide="5"] .num { position: absolute; left: var(--m); top: 547px; height: 256px; font: var(--num-w) 256px/256px var(--f-head); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slide[data-slide="5"] .num .of { color: var(--t3); }
+.slide[data-slide="5"] .desc { position: absolute; left: 972px; bottom: 304px; width: 804px; }
+.slide[data-slide="5"] .s { opacity: 0; transform: translateY(16px); transition: opacity .48s var(--ease), transform .48s var(--ease); transition-delay: calc(var(--i) * 46ms); }
+.slide[data-slide="5"] .late { transition-delay: 1500ms; }
+.slide[data-slide="5"].static .s, .slide[data-slide="5"].static .strike, .slide[data-slide="5"].static .card > * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide[data-slide="5"] .s, .slide[data-slide="5"] .strike, .slide[data-slide="5"] .card > * { transition: none !important; } }
+
+/* 6 마무리 */
+.slide[data-slide="6"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
+.slide[data-slide="6"] .sum { position: absolute; left: var(--m); top: 280px; width: 1632px; }
+.slide[data-slide="6"] .ln { display: grid; grid-template-columns: 390px 1218px; column-gap: 24px; align-items: baseline; height: 144px; }
+.slide[data-slide="6"] .ln:last-child { height: 112px; }
+.slide[data-slide="6"] .ln .k { font: 600 40px/1 var(--f-head); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.slide[data-slide="6"] .ln .k small { display: block; margin-top: 16px; font: 600 12px/1 var(--f-en); letter-spacing: .08em; color: var(--t3); }
+.slide[data-slide="6"] .ln .t { font: 600 24px/1.4 var(--f-head); letter-spacing: -.01em; color: var(--t2); }
+.slide[data-slide="6"] .ln .t b { font-weight: 600; color: var(--t1); }
+.slide[data-slide="6"] .s { opacity: 0; transform: translateY(16px); transition: opacity .48s var(--ease), transform .48s var(--ease); transition-delay: calc(var(--i) * 46ms); }
+.slide[data-slide="6"].static .s { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .slide[data-slide="6"] .s { transition: none !important; } }
+.slide[data-slide="6"] .s { transition-delay: calc(var(--i) * 240ms + 200ms); }
+
+/* ── 인쇄 (PDF용) — 장마다 한 쪽, 모션 없이 끝 상태 ── */
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { width: 1920px; height: auto; overflow: visible; background: none; }
+  .slide { position: relative !important; left: 0 !important; top: 0 !important; transform: none !important; opacity: 1 !important; break-after: page; }
+  .slide .s, .slide .glow, .slide .core, .slide .ray, .slide .strike { transition: none !important; }
+  .hud, .gridov { display: none !important; }
+}
+</style>
+</head>
+<body>
+<section class="slide" data-slide="1" data-title="표지">
+  <div class="glow"></div>
+  <div class="ray"></div>
+  <div class="core"></div>
+
+  <div class="kicker s" style="--i:0">Seoldi Graphics.<i>AX Cases.</i></div>
+  <div class="badge s" style="--i:1">2026.12</div>
+
+  <div class="title">
+    <h1 class="s" style="--i:2">AI가 판단하고, 사람이 승인합니다.</h1>
+    <p class="s" style="--i:3">실제 운영 중인 1인 스튜디오의 AX 사례 4건</p>
+  </div>
+
+  <div class="foot s" style="--i:4">
+    <span>설디그래픽스 · AX 사례 4장</span>
+    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
+      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
+      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
+      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
+    </svg>
+  </div>
+
+  <div class="rule t"></div><div class="rule b"></div>
+  <div class="gridov"></div>
+</section>
+
+<section class="slide" data-slide="2" data-title="사례 01">
+  <div class="glow"></div>
+
+  <div class="kicker s" style="--i:0">AX Case 01.<i>The Pick.</i></div>
+  <div class="badge s" style="--i:1"><b>01</b> / 04</div>
+  <h2 class="head s" style="--i:2">소재는 AI가 고르고, 사람은 <em>승인만</em> 합니다.</h2>
+
+  <div class="num s" style="--i:3"><span id="s2-n">0</span><span class="unit">회</span></div>
+
+  <div class="days s" style="--i:4"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
+  <div class="dots s" id="s2-dots" style="--i:4"></div>
+  <div class="legend s" style="--i:5">
+    <div><i class="a"></i>사람이 고른 소재</div>
+    <div><i class="b"></i>AI가 고른 소재</div>
+    <small>하루 6편 × 7일 = 42편</small>
+  </div>
+
+  <div class="desc s" style="--i:6">
+    <h3>하루 6편, 소재 선정에 드는 사람 손 0회</h3>
+    <p>전에는 매일 6편을 사람이 찾고 골랐다. 지금 사람은 예약발행 전 검수 1회만 한다.</p>
+  </div>
+
+  <div class="foot s" style="--i:7">
+    <span>사례 01 · 소재 선정·발행 파이프라인 — 설디그래픽스 운영 기록</span>
+    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
+      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
+      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
+      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
+    </svg>
+  </div>
+
+  <div class="rule t"></div><div class="rule b"></div>
+  <div class="gridov"></div>
+</section>
+
+<section class="slide" data-slide="3" data-title="사례 02">
+  <div class="glow"></div>
+
+  <div class="kicker s" style="--i:0">AX Case 02.<i>The Gate.</i></div>
+  <div class="badge s" style="--i:1"><b>02</b> / 04</div>
+  <h2 class="head s" style="--i:2">여백을 눈이 아니라 <em>좌표</em>로 잽니다.</h2>
+
+  <div class="tablewrap s" style="--i:3">
+    <div class="table">
+      <div class="tr th"><span>MARGIN</span><span>BEFORE</span><span>AFTER</span></div>
+      <div class="tr"><span>상단</span><span class="v old">150px</span><span class="v">144~146px</span></div>
+      <div class="tr"><span>하단</span><span class="v old">56px</span><span class="v">144~146px</span></div>
+      <div class="tr hi"><span>상 : 하</span><span class="v old">2.68 : 1</span><span class="v">0.99 : 1</span></div>
+    </div>
+  </div>
+  <div class="note s" style="--i:4">원인은 여백이 아니라 오른쪽 끝의 흐린 회색 라벨(34% 회색)이었다</div>
+
+  <div class="label s" style="--i:4">상 : 하 여백 비율</div>
+  <div class="num s" style="--i:5"><span id="s3-n">0.99</span><span class="unit">: 1</span></div>
+  <div class="was s" style="--i:6">수정 전 2.68 : 1 · 기준 1 : 1 ~ 1 : 1.15</div>
+
+  <div class="desc s late" style="--i:0">
+    <h3>기준은 사람이 정하고, AI는 지켰는지만 판정합니다.</h3>
+    <p>렌더된 화면 120프레임을 사방 144px 기준으로 전수 검사한다. 기준을 바꾸는 권한은 사람에게 있다.</p>
+  </div>
+
+  <div class="foot s" style="--i:7">
+    <span>사례 02 · 품질 자동 검수 게이트 — 설디그래픽스 운영 기록</span>
+    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
+      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
+      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
+      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
+    </svg>
+  </div>
+
+  <div class="rule t"></div><div class="rule b"></div>
+  <div class="gridov"></div>
+</section>
+
+<section class="slide" data-slide="4" data-title="사례 03">
+  <div class="glow"></div>
+
+  <div class="kicker s" style="--i:0">AX Case 03.<i>The Inventory.</i></div>
+  <div class="badge s" style="--i:1"><b>03</b> / 04</div>
+  <h2 class="head s" style="--i:2">자동화하기 전에, 자동화할 일부터 <em>셉니다</em>.</h2>
+
+  <div class="list" id="s4-list"></div>
+
+  <div class="total s" style="--i:9"><span id="s4-tot">53</span><small>건</small></div>
+  <div class="desc s late" style="--i:0">
+    <h3>목록이 있어야 우선순위가 생깁니다.</h3>
+    <p>53건을 카탈로그로 정리하고, 사람이 "AI·자동화 글을 우선 쓴다"를 정했다. 그중 4건이 이 덱의 AX 사례가 됐다.</p>
+  </div>
+
+  <div class="foot s" style="--i:10">
+    <span>사례 03 · 업무 인벤토리 — 설디그래픽스 AI·자동화 카탈로그 (2026-12-07)</span>
+    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
+      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
+      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
+      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
+    </svg>
+  </div>
+
+  <div class="rule t"></div><div class="rule b"></div>
+  <div class="gridov"></div>
+</section>
+
+<section class="slide" data-slide="5" data-title="사례 04">
+  <div class="kicker s" style="--i:0">AX Case 04.<i>The Line.</i></div>
+  <div class="badge s" style="--i:1"><b>04</b> / 04</div>
+  <h2 class="head s" style="--i:2">맡길 것보다, 맡기지 <em>않을 것</em>을 먼저 적습니다.</h2>
+
+  <div class="cards s" id="s5-cards" style="--i:3"></div>
+  <div class="strike"></div>
+
+  <div class="num s" style="--i:4"><span id="s5-n">8</span><span class="of">/8</span></div>
+  <div class="desc s late" style="--i:0">
+    <h3>후보 8건, 8건 전부 AI가 스스로 버렸습니다.</h3>
+    <p>규칙은 사람이 정했다 — 보도 24시간 안 · 보도된 사실만 · 유가족·미성년자·피해자 사안 제외 · 연예인 얼굴 이미지 금지. 걸린 후보는 AI가 버리고, 이유를 건별로 보고한다.</p>
+  </div>
+
+  <div class="foot s" style="--i:5">
+    <span>사례 04 · AI가 넘지 않는 선의 문서화 — 2026-12-08 연예인 여행 후보 검사 기록</span>
+    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
+      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
+      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
+      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
+    </svg>
+  </div>
+
+  <div class="rule t"></div><div class="rule b"></div>
+  <div class="gridov"></div>
+</section>
+
+<section class="slide" data-slide="6" data-title="마무리">
+  <div class="kicker s" style="--i:0">Summary.<i>Four Cases.</i></div>
+  <h2 class="head s" style="--i:0">당신의 업무에서 <em>같은 구조</em>를 찾겠습니다.</h2>
+
+  <div class="sum">
+    <div class="ln s" style="--i:1"><div class="k">0회<small>CASE 01</small></div><div class="t"><b>소재는 AI가 고르고,</b> 사람은 예약발행 전 검수 1회만 합니다.</div></div>
+    <div class="ln s" style="--i:2"><div class="k">0.99 : 1<small>CASE 02</small></div><div class="t"><b>여백은 좌표로 잽니다.</b> 기준은 사람이 정하고 AI는 지켰는지만 봅니다.</div></div>
+    <div class="ln s" style="--i:3"><div class="k">53건<small>CASE 03</small></div><div class="t"><b>자동화할 일부터 셉니다.</b> 목록이 있어야 우선순위가 생깁니다.</div></div>
+    <div class="ln s" style="--i:4"><div class="k">8/8<small>CASE 04</small></div><div class="t"><b>넘지 않을 선을 먼저 적습니다.</b> 걸린 후보는 AI가 버리고 이유를 남깁니다.</div></div>
+  </div>
+
+  <div class="foot s" style="--i:5">
+    <span>설디그래픽스 · AX 사례 4장 — 2026.12</span>
+    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
+      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
+      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
+      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
+    </svg>
+  </div>
+
+  <div class="rule t"></div><div class="rule b"></div>
+  <div class="gridov"></div>
+</section>
+
+<div class="hud" id="hud"></div>
+<script>
+const SLIDES = [];
+const STATIC_ALL = location.search.includes('static');
+/* 1 표지 (cover) */
+SLIDES[0] = (function (stage) {
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (location.search.includes('static') || REDUCED) stage.classList.add('static');
+function play() { stage.classList.remove('on'); void stage.offsetWidth; requestAnimationFrame(() => stage.classList.add('on')); }
+return { play };
+})(document.querySelector('.slide[data-slide="1"]'));
+
+/* 2 사례 01 (case01) */
+SLIDES[1] = (function (stage) {
+const STATIC = location.search.includes('static');
+if (STATIC) stage.classList.add('static');
+
+// 점 42개 — 한 줄 = 1편 × 7일. 위 줄부터 한 줄씩 비운다(--d = 줄 순서)
+const dots = document.getElementById('s2-dots');
+for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+  const d = document.createElement('i'); d.className = 'dot'; d.style.setProperty('--d', r * 7 + c); dots.appendChild(d);
+}
+
+// 숫자 — 6에서 0으로 (전: 하루 6편을 사람이 고름 → 지금: 0회). 점 한 줄이 다 비면 1 줄인다 (CSS 지연과 같은 값)
+const nEl = document.getElementById('s2-n');
+let timers = [];
+function countDown() {
+  timers.forEach(clearTimeout); timers = [];
+  if (STATIC) { nEl.textContent = '0'; return; }
+  nEl.textContent = '6';
+  for (let r = 0; r < 6; r++) timers.push(setTimeout(() => { nEl.textContent = String(5 - r); }, 700 + (r * 7 + 6) * 22 + 120));
+}
+
+function play() {
+  stage.classList.remove('on'); void stage.offsetWidth;
+  requestAnimationFrame(() => { stage.classList.add('on'); countDown(); });
+}
+return { play };
+})(document.querySelector('.slide[data-slide="2"]'));
+
+/* 3 사례 02 (case02) */
+SLIDES[2] = (function (stage) {
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATIC = location.search.includes('static') || REDUCED;
+if (STATIC) stage.classList.add('static');
+const nEl = document.getElementById('s3-n');
+let raf = 0;
+
+// 숫자 — 2.68에서 0.99로 내려온다(수정 전 → 수정 후). 멈추면 숫자 뒤에 불이 들어온다
+function count() {
+  cancelAnimationFrame(raf); stage.classList.remove('lit');
+  if (STATIC) { nEl.textContent = '0.99'; stage.classList.add('lit'); return; }
+  const t0 = performance.now() + 500, dur = 1200, a = 2.68, b = 0.99;
+  nEl.textContent = a.toFixed(2);
+  (function tick(now) {
+    const p = Math.min(Math.max((now - t0) / dur, 0), 1), e = 1 - Math.pow(1 - p, 3);
+    nEl.textContent = (a + (b - a) * e).toFixed(2);
+    if (p < 1) raf = requestAnimationFrame(tick); else stage.classList.add('lit');
+  })(performance.now());
+}
+function play() { stage.classList.remove('on'); void stage.offsetWidth; requestAnimationFrame(() => { stage.classList.add('on'); count(); }); }
+return { play };
+})(document.querySelector('.slide[data-slide="3"]'));
+
+/* 4 사례 03 (case03) */
+SLIDES[3] = (function (stage) {
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATIC = location.search.includes('static') || REDUCED;
+if (STATIC) stage.classList.add('static');
+
+// 카탈로그 요약 그대로 — 칸 하나 = 1건
+const CATS = [
+  ['A', '콘텐츠·블로그·SNS 자동화', 15, '인스타툰·카드뉴스 제작 파이프라인'],
+  ['B', '사업 운영·AI 업무 도구', 10, 'Claude Code 로컬 브리지 대기열'],
+  ['C', '포트폴리오·브랜드·디자인', 9, '포트폴리오 스튜디오 (원본 하나 → 다채널)'],
+  ['D', '정보 수집·브리핑·개인 비서', 12, '외주 공고 레이더 + 마감 알림'],
+  ['E', '개인 생산성·기타', 5, '미니 브이로그 PWA'],
+  ['F', '상품화·공모전 패키징', 2, '인스타 콘텐츠 AI 자동화 구축 패키지'],
+];
+const list = document.getElementById('s4-list');
+let k = 0; const marks = [];
+CATS.forEach(([L, name, n, ex], r) => {
+  const row = document.createElement('div'); row.className = 'row s'; row.style.setProperty('--i', 3 + r);
+  let cells = '';
+  for (let j = 0; j < 15; j++) { if (j < n) { cells += `<i class="c f" style="--k:${k}"></i>`; k++; } else cells += '<i class="c"></i>'; }
+  marks.push(k);
+  row.innerHTML = `<div class="cat"><b>${L}</b>${name}</div><div class="cnt">${n}</div><div class="cells">${cells}</div><div class="ex">예: ${ex}</div>`;
+  list.appendChild(row);
+});
+
+// 합계 — 칸이 차는 속도(18ms/칸, 500ms 뒤 시작)에 맞춰 0 → 53
+const tot = document.getElementById('s4-tot');
+let timers = [];
+function count() {
+  timers.forEach(clearTimeout); timers = [];
+  if (STATIC) { tot.textContent = '53'; return; }
+  tot.textContent = '0';
+  for (let i = 1; i <= 53; i++) timers.push(setTimeout(() => { tot.textContent = String(i); }, 500 + i * 18 + 150));
+}
+function play() { stage.classList.remove('on'); void stage.offsetWidth; requestAnimationFrame(() => { stage.classList.add('on'); count(); }); }
+return { play };
+})(document.querySelector('.slide[data-slide="4"]'));
+
+/* 5 사례 04 (case04) */
+SLIDES[4] = (function (stage) {
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STATIC = location.search.includes('static') || REDUCED;
+if (STATIC) stage.classList.add('static');
+
+// 후보 카드 8장 — 얼굴·이름 없이 자리만 (규칙: 연예인 얼굴 이미지 금지)
+const cards = document.getElementById('s5-cards');
+for (let i = 1; i <= 8; i++) {
+  const c = document.createElement('div'); c.className = 'card';
+  c.innerHTML = `<div class="no">후보 ${String(i).padStart(2, '0')}</div><div class="ph"></div><div class="ln"></div><div class="ln s2"></div><div class="stamp">제외 · 사유 보고</div>`;
+  cards.appendChild(c);
+}
+
+// 선이 카드 가운데를 지나는 시각에 그 카드를 지우고 숫자를 1 올린다 (선: 0.6s 뒤 1.2s 등속)
+const nEl = document.getElementById('s5-n');
+let timers = [];
+function run() {
+  timers.forEach(clearTimeout); timers = [];
+  const list = [...cards.children];
+  if (STATIC) { list.forEach(c => c.classList.add('x')); nEl.textContent = '8'; return; }
+  list.forEach(c => c.classList.remove('x')); nEl.textContent = '0';
+  list.forEach((c, i) => {
+    const cx = 144 + i * 207 + 91.5;                 // 카드 가운데 x
+    const t = 600 + 1200 * (cx - 144) / 1632;
+    timers.push(setTimeout(() => { c.classList.add('x'); nEl.textContent = String(i + 1); }, t));
+  });
+}
+function play() { stage.classList.remove('on'); void stage.offsetWidth; requestAnimationFrame(() => { stage.classList.add('on'); run(); }); }
+return { play };
+})(document.querySelector('.slide[data-slide="5"]'));
+
+/* 6 마무리 (closing) */
+SLIDES[5] = (function (stage) {
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (location.search.includes('static') || REDUCED) stage.classList.add('static');
+function play() { stage.classList.remove('on'); void stage.offsetWidth; requestAnimationFrame(() => stage.classList.add('on')); }
+return { play };
+})(document.querySelector('.slide[data-slide="6"]'));
+
+/* ── 덱 조작 ── */
+const S = [...document.querySelectorAll('.slide')];
+const hud = document.getElementById('hud');
+let n = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), S.length) - 1;
+function fit() {
+  const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+  S.forEach(s => s.style.transform = `translate(${-960 * f}px,${-540 * f}px) scale(${f})`);
+}
+function go(i) {
+  i = Math.min(Math.max(i, 0), S.length - 1);
+  S.forEach((s, k) => s.classList.toggle('cur', k === i));
+  n = i; history.replaceState(null, '', location.search + '#' + (i + 1));
+  hud.textContent = (i + 1) + ' / ' + S.length;
+  SLIDES[i].play();
+}
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); go(n + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(n - 1); }
+  else if (e.key === 'r' || e.key === 'R') SLIDES[n].play();
+  else if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('showgrid');
+  else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('showhud');
+});
+addEventListener('click', () => go(n + 1));
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h && h - 1 !== n) go(h - 1); });
+addEventListener('beforeprint', () => S.forEach(s => s.classList.add('on', 'lit', 'static')));
+fit();
+document.fonts.ready.then(() => go(n));
+</script>
+</body>
+</html>
