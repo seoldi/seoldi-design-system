@@ -21,7 +21,7 @@
 :root {
   --royal: #0D21A5;
   --royal-hi: #3346d6;
-  --orange: #C8FF00;  /* 오렌지 폐기(2026-12-12) → 일렉트릭 라임. 변수명은 호환용 */
+  --orange: #C8FF00;
   --bg: #0d0d0f;
   --card: #16161A;
   --card-bd: #2A2A2A;
@@ -30,7 +30,7 @@
   --t3: rgba(245,240,232,.34);
   --f-head: 'Paperlogy', 'Pretendard Variable', sans-serif;
   --f-body: 'Pretendard Variable', sans-serif;
-  --f-en: 'Pretendard Variable', sans-serif;  /* Montserrat 폐기(2026-12-10) → Pretendard */
+  --f-en: 'Pretendard Variable', sans-serif;
   --m: 144px;
   --bar: 48px;
   --ease: cubic-bezier(.16,1,.3,1);
@@ -52,7 +52,7 @@ body.showhud .hud { display: block; }
 .slide[data-slide] .kicker i { font: italic 400 13px/1 Georgia, 'Times New Roman', serif; color: var(--t3); margin-left: 6px; }
 .slide[data-slide] .badge { position: absolute; right: var(--m); top: calc(var(--bar) + 2px); font: 600 13px/1 var(--f-en); letter-spacing: .04em; color: var(--t3); font-variant-numeric: tabular-nums; }
 .slide[data-slide] .foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--bar); height: 32px; display: flex; justify-content: space-between; align-items: flex-end; font: 500 12px/1.5 var(--f-body); letter-spacing: .01em; color: rgba(245,240,232,.36); }
-.slide[data-slide] .logo { display: block; height: 32px; width: 32px; }  /* 별 마크 다크본(최소 32px, 투명도·색 변경 없음) */
+.slide[data-slide] .logo { display: block; height: 32px; width: 32px; }
 .slide[data-slide].on .s { opacity: 1; transform: none; }
 .slide[data-slide]:not(#_) > :not(.kicker):not(.badge):not(.foot):not(.rule) { translate: 0 48px; }
 .slide[data-slide] .rule { position: absolute; left: var(--m); width: 1632px; height: 1px; background: rgba(245,240,232,.05); }
