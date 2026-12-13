@@ -26,15 +26,15 @@
         <img class="dk-thumb" src="decks/2026-12-12_roi-sim/thumb.webp?v=1" width="960" height="540" alt="ROI 시뮬레이션 덱 첫 장" loading="lazy">
         <p class="cap">템플릿 · 2026-12-12</p>
         <h2 class="h3">인터랙티브 제안 · ROI 시뮬레이션</h2>
-        <p class="body">레버 3개로 절감액을 바로 계산하는 제안 덱<br>3장 · 라이트</p>
-        <p class="go">덱 열기 →</p>
+        <p class="body dk-desc">레버 3개로 절감액을 바로 계산하는 제안 덱</p>
+        <p class="dk-tags"><span>3장</span><span>라이트</span></p>
       </a>
       <a class="card dk-card" href="decks/2026-12-09_ax-cases/deck.html">
-        <img class="dk-thumb" src="decks/2026-12-09_ax-cases/thumb.webp?v=1" width="960" height="540" alt="AX 사례 덱 표지" loading="lazy">
+        <img class="dk-thumb" src="decks/2026-12-09_ax-cases/thumb.webp?v=2" width="960" height="540" alt="AX 사례 덱 표지" loading="lazy">
         <p class="cap">다크 · 2026-12-09</p>
         <h2 class="h3">AX 사례 덱</h2>
-        <p class="body">실제 운영 중인 1인 스튜디오의 AX 사례 4건<br>6장 · 다크</p>
-        <p class="go">덱 열기 →</p>
+        <p class="body dk-desc">실제 운영 중인 1인 스튜디오의 AX 사례 4건</p>
+        <p class="dk-tags"><span>6장</span><span>다크</span></p>
       </a>
       <div class="card soon">
         <p class="cap">빈 자리</p>
@@ -68,6 +68,11 @@
 .dk-card { padding: 0 32px 32px; overflow: hidden; }
 .dk-thumb { display: block; width: calc(100% + 64px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 -32px 24px; border-bottom: 1px solid var(--sg-line); }  /* 카드 위쪽을 꽉 채움 */
 @media (max-width: 768px) { .dk-card { padding: 0 24px 24px; } .dk-thumb { width: calc(100% + 48px); margin: 0 -24px 20px; } }
+.dk-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 12px 0 0; word-break: keep-all; }  /* 최대 2줄 */
+.dk-tags { display: flex; gap: 8px; margin: 16px 0 0; }
+.dk-tags span { height: 24px; padding: 0 10px; border: 1px solid var(--sg-line); border-radius: 12px; font: 500 12px/22px var(--sg-font-body); color: var(--sg-text-2); }
+.dk-card { cursor: pointer; transition: border-color .2s ease; }
+.dk-card:hover { border-color: var(--sg-text-mute); }
 .dk { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; background: rgba(12,10,9,.82); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s ease; }
 .dk[hidden] { display: none; }
 .dk.on { opacity: 1; }

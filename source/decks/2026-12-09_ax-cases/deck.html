@@ -21,7 +21,7 @@
 :root {
   --royal: #0D21A5;
   --royal-hi: #3346d6;
-  --orange: #F97316;
+  --orange: #C8FF00;  /* 오렌지 폐기(2026-12-12) → 일렉트릭 라임. 변수명은 호환용 */
   --bg: #0d0d0f;
   --card: #16161A;
   --card-bd: #2A2A2A;
@@ -52,7 +52,7 @@ body.showhud .hud { display: block; }
 .slide[data-slide] .kicker i { font: italic 400 13px/1 Georgia, 'Times New Roman', serif; color: var(--t3); margin-left: 6px; }
 .slide[data-slide] .badge { position: absolute; right: var(--m); top: calc(var(--bar) + 2px); font: 600 13px/1 var(--f-en); letter-spacing: .04em; color: var(--t3); font-variant-numeric: tabular-nums; }
 .slide[data-slide] .foot { position: absolute; left: var(--m); right: var(--m); bottom: var(--bar); height: 32px; display: flex; justify-content: space-between; align-items: flex-end; font: 500 12px/1.5 var(--f-body); letter-spacing: .01em; color: rgba(245,240,232,.36); }
-.slide[data-slide] .logo { display: block; height: 24px; width: auto; opacity: .5; }
+.slide[data-slide] .logo { display: block; height: 32px; width: 32px; }  /* 별 마크 다크본(최소 32px, 투명도·색 변경 없음) */
 .slide[data-slide].on .s { opacity: 1; transform: none; }
 .slide[data-slide]:not(#_) > :not(.kicker):not(.badge):not(.foot):not(.rule) { translate: 0 48px; }
 .slide[data-slide] .rule { position: absolute; left: var(--m); width: 1632px; height: 1px; background: rgba(245,240,232,.05); }
@@ -60,7 +60,7 @@ body.showhud .hud { display: block; }
 .slide[data-slide] .rule.b { bottom: 88px; }
 .slide[data-slide] .gridov { position: absolute; inset: 0; pointer-events: none; display: none; }
 .showgrid .slide[data-slide] .gridov { display: block; }
-.slide[data-slide] .gridov::before { content: ''; position: absolute; left: 144px; top: 144px; width: 1632px; height: 792px; background: repeating-linear-gradient(90deg, rgba(249,115,22,.10) 0 114px, transparent 114px 138px); outline: 1px solid rgba(249,115,22,.5); }
+.slide[data-slide] .gridov::before { content: ''; position: absolute; left: 144px; top: 144px; width: 1632px; height: 792px; background: repeating-linear-gradient(90deg, rgba(200,255,0,.10) 0 114px, transparent 114px 138px); outline: 1px solid rgba(200,255,0,.5); }
 .slide[data-slide] .gridov::after { content: ''; position: absolute; left: 144px; top: 144px; width: 1632px; height: 792px; background: repeating-linear-gradient(180deg, rgba(51,70,214,.16) 0 112px, transparent 112px 136px); }
 .slide[data-slide] .head { position: absolute; left: var(--m); top: 184px; width: 1218px; font: 600 40px/1.2 var(--f-head); letter-spacing: -.02em; white-space: nowrap; }
 .slide[data-slide] .head em { font-style: normal; color: var(--orange); }
@@ -73,11 +73,11 @@ body.showhud .hud { display: block; }
 
 /* 1 표지 */
 .slide[data-slide="1"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
-.slide[data-slide="1"] .glow { position: absolute; left: 1054px; top: 224px; width: 640px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(249,115,22,.55), rgba(249,115,22,.16) 55%, transparent); filter: blur(40px); opacity: 0; transform: scale(.6); transition: opacity 1.4s var(--ease), transform 1.6s var(--ease); pointer-events: none; }
+.slide[data-slide="1"] .glow { position: absolute; left: 1054px; top: 224px; width: 640px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,255,0,.55), rgba(200,255,0,.16) 55%, transparent); filter: blur(40px); opacity: 0; transform: scale(.6); transition: opacity 1.4s var(--ease), transform 1.6s var(--ease); pointer-events: none; }
 .slide[data-slide="1"].on .glow { opacity: 1; transform: none; }
-.slide[data-slide="1"] .core { position: absolute; left: 1362px; top: 392px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #FFF6EA 0 30%, #F97316 70%); box-shadow: 0 0 24px 8px rgba(249,115,22,.6); opacity: 0; transition: opacity .6s var(--ease); }
+.slide[data-slide="1"] .core { position: absolute; left: 1362px; top: 392px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle, #F4FFD6 0 30%, #C8FF00 70%); box-shadow: 0 0 24px 8px rgba(200,255,0,.6); opacity: 0; transition: opacity .6s var(--ease); }
 .slide[data-slide="1"].on .core { opacity: 1; }
-.slide[data-slide="1"] .ray { position: absolute; left: var(--m); top: 403px; width: 1632px; height: 2px; background: linear-gradient(90deg, transparent, rgba(249,115,22,.10) 35%, rgba(255,200,150,.55) 75.4%, rgba(249,115,22,.10) 92%, transparent); transform: scaleX(0); transform-origin: 75.4% 50%; transition: transform 1.2s var(--ease) .3s; }
+.slide[data-slide="1"] .ray { position: absolute; left: var(--m); top: 403px; width: 1632px; height: 2px; background: linear-gradient(90deg, transparent, rgba(200,255,0,.10) 35%, rgba(228,255,160,.55) 75.4%, rgba(200,255,0,.10) 92%, transparent); transform: scaleX(0); transform-origin: 75.4% 50%; transition: transform 1.2s var(--ease) .3s; }
 .slide[data-slide="1"].on .ray { transform: scaleX(1); }
 .slide[data-slide="1"] .title { position: absolute; left: var(--m); bottom: 280px; width: 1080px; }
 .slide[data-slide="1"] .title h1 { font: 700 64px/1.1 var(--f-head); letter-spacing: -.025em; }
@@ -107,7 +107,7 @@ body.showhud .hud { display: block; }
 
 /* 3 사례 02 */
 .slide[data-slide="3"]:not(#_)::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 30% 55%, #000 10%, transparent 70%); }
-.slide[data-slide="3"] .glow { position: absolute; left: 1004px; top: 300px; width: 640px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(249,115,22,.46), rgba(249,115,22,.14) 60%, transparent); filter: blur(48px); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
+.slide[data-slide="3"] .glow { position: absolute; left: 1004px; top: 300px; width: 640px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(200,255,0,.46), rgba(200,255,0,.14) 60%, transparent); filter: blur(48px); opacity: 0; transition: opacity .9s var(--ease); pointer-events: none; }
 .slide[data-slide="3"].lit .glow { opacity: 1; }
 .slide[data-slide="3"] .tablewrap { position: absolute; left: var(--m); top: 312px; width: 720px; perspective: 1600px; perspective-origin: 0 50%; }
 .slide[data-slide="3"] .table { transform: rotateY(16deg) rotateX(4deg); transform-origin: 0 50%; background: var(--card); border: 1px solid var(--card-bd); border-radius: 16px; overflow: hidden; }
@@ -214,12 +214,7 @@ body.showhud .hud { display: block; }
 
   <div class="foot s" style="--i:4">
     <span>설디그래픽스 · AX 사례 4장</span>
-    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
-      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
-      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
-      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
-    </svg>
+    <img class="logo" src="../../assets/logo/mark-dark-lime.svg" width="32" height="32" alt="설디그래픽스">
   </div>
 
   <div class="rule t"></div><div class="rule b"></div>
@@ -250,12 +245,7 @@ body.showhud .hud { display: block; }
 
   <div class="foot s" style="--i:7">
     <span>사례 01 · 소재 선정·발행 파이프라인 — 설디그래픽스 운영 기록</span>
-    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
-      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
-      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
-      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
-    </svg>
+    <img class="logo" src="../../assets/logo/mark-dark-lime.svg" width="32" height="32" alt="설디그래픽스">
   </div>
 
   <div class="rule t"></div><div class="rule b"></div>
@@ -290,12 +280,7 @@ body.showhud .hud { display: block; }
 
   <div class="foot s" style="--i:7">
     <span>사례 02 · 품질 자동 검수 게이트 — 설디그래픽스 운영 기록</span>
-    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
-      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
-      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
-      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
-    </svg>
+    <img class="logo" src="../../assets/logo/mark-dark-lime.svg" width="32" height="32" alt="설디그래픽스">
   </div>
 
   <div class="rule t"></div><div class="rule b"></div>
@@ -319,12 +304,7 @@ body.showhud .hud { display: block; }
 
   <div class="foot s" style="--i:10">
     <span>사례 03 · 업무 인벤토리 — 설디그래픽스 AI·자동화 카탈로그 (2026-12-07)</span>
-    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
-      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
-      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
-      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
-    </svg>
+    <img class="logo" src="../../assets/logo/mark-dark-lime.svg" width="32" height="32" alt="설디그래픽스">
   </div>
 
   <div class="rule t"></div><div class="rule b"></div>
@@ -347,12 +327,7 @@ body.showhud .hud { display: block; }
 
   <div class="foot s" style="--i:5">
     <span>사례 04 · AI가 넘지 않는 선의 문서화 — 2026-12-08 연예인 여행 후보 검사 기록</span>
-    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
-      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
-      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
-      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
-    </svg>
+    <img class="logo" src="../../assets/logo/mark-dark-lime.svg" width="32" height="32" alt="설디그래픽스">
   </div>
 
   <div class="rule t"></div><div class="rule b"></div>
@@ -372,12 +347,7 @@ body.showhud .hud { display: block; }
 
   <div class="foot s" style="--i:5">
     <span>설디그래픽스 · AX 사례 4장 — 2026.12</span>
-    <svg class="logo" aria-label="설디그래픽스" viewBox="0 0 78 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M77.8712 5.66477C77.8712 2.53621 75.3369 0 72.2108 0C69.0846 0 66.5503 2.53621 66.5503 5.66477V33.7824C66.5503 36.9108 69.0846 39.447 72.2108 39.447C75.3369 39.447 77.8712 36.9108 77.8712 33.7824V5.66477Z" fill="#F97316"/>
-      <path d="M72.2751 57.0261C75.437 57.0261 78.0001 54.463 78.0001 51.3011C78.0001 48.1394 75.437 45.5762 72.2751 45.5762C69.1134 45.5762 66.5503 48.1394 66.5503 51.3011C66.5503 54.463 69.1134 57.0261 72.2751 57.0261Z" fill="#F97316"/>
-      <path d="M77.8711 34.4099C77.8711 37.5732 75.3096 40.1349 72.1547 40.1349C69 40.1349 66.4299 37.5732 66.4299 34.4099C66.4299 28.4012 61.556 23.5273 55.5473 23.5273C49.5388 23.5273 44.6562 28.4012 44.6562 34.4099C44.6562 40.4185 42.4901 45.3869 38.9399 49.3412C34.8482 53.8885 28.9256 56.751 22.3324 56.751C9.99714 56.751 0 46.7538 0 34.4185C0 22.0831 9.98855 12.0774 22.3238 12.0774C25.4871 12.0774 28.0401 14.6391 28.0401 17.8025C28.0401 20.9656 25.4785 23.5188 22.3238 23.5188C16.3066 23.5188 11.4327 28.3927 11.4327 34.4013C11.4327 40.4098 16.3066 45.2924 22.3238 45.2924C28.341 45.2924 33.2064 40.4185 33.2064 34.4013C33.2064 28.3841 35.3725 23.4327 38.9312 19.4787C43.0144 14.9313 48.9457 12.0688 55.5388 12.0688C67.8741 12.0688 77.8711 22.066 77.8711 34.4013V34.4099Z" fill="#B9C7F8"/>
-      <path d="M61.2637 51.0175C61.2637 54.1808 58.7021 56.7424 55.5474 56.7424C48.9543 56.7424 43.023 53.8799 38.9399 49.3328C42.4987 45.3785 44.6563 40.1436 44.6563 34.4014C44.6563 40.4187 49.5302 45.2926 55.5474 45.2926C58.7107 45.2926 61.2637 47.8543 61.2637 51.009V51.0175Z" fill="#F5F0E8"/>
-    </svg>
+    <img class="logo" src="../../assets/logo/mark-dark-lime.svg" width="32" height="32" alt="설디그래픽스">
   </div>
 
   <div class="rule t"></div><div class="rule b"></div>
