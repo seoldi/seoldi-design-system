@@ -166,3 +166,11 @@ pre.code {
   .hero { padding: var(--sg-space-3) 0 var(--sg-space-2); }
   .card { padding: var(--sg-space-2); }
 }
+
+/* 별 마크 2종 — 어두운 면 다크본 · 밝은 면 라이트본 (2026-12-13) */
+.sd-mark img { display: block; width: 100%; height: auto; }
+.sd-mark .mk-l { display: none; }
+html[data-theme="light"] .sd-mark .mk-d, .f-light .sd-mark .mk-d, .sd-mark[data-on="light"] .mk-d { display: none; }
+html[data-theme="light"] .sd-mark .mk-l, .f-light .sd-mark .mk-l, .sd-mark[data-on="light"] .mk-l { display: block; }
+html[data-theme="light"] :is(.f-night, .f-ink, .f-royal) .sd-mark .mk-d, .sd-mark[data-on="dark"] .mk-d { display: block; }
+html[data-theme="light"] :is(.f-night, .f-ink, .f-royal) .sd-mark .mk-l, .sd-mark[data-on="dark"] .mk-l { display: none; }

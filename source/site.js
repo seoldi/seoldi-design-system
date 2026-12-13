@@ -1,7 +1,7 @@
 /* seoldi.com/brand — 공통 머리줄·바닥줄·로고·테마 전환
    - 머리줄: <header data-top></header> 자리에 그린다
    - 바닥줄: <footer data-foot></footer> 자리에 그린다
-   - 로고:  <span class="sd-mark"></span> — 별 마크 mark-dark-lime.svg 하나. 다크·라이트 구분 없이 같은 파일(2026-12-13 설옥 확정) — 박스·타일 없이 그대로
+   - 로고:  <span class="sd-mark"></span> — 별 마크 2종. 어두운 면 mark-dark-lime.svg · 밝은 면 mark-light-lime.svg(2026-12-13 설옥 확정). 둘을 겹쳐 두고 site.css가 면에 맞춰 고른다. data-on="dark|light"로 강제 가능 — 박스·타일 없이 그대로
    - 테마:  다크가 기본. 라이트는 html[data-theme="light"]. 선택은 localStorage에 남긴다. */
 (function () {
   var root = document.documentElement;
@@ -20,8 +20,10 @@
   // 2026-12-12: 브랜드 사이트의 로고는 별 마크 하나로 통일. data-v 값과 상관없이 별 마크를 그린다(옛 dark·light·auto도 별 마크).
   // 2026-12-13: 라이트본 폐기 — 다크·라이트 구분 없이 다크본(mark-dark-lime.svg) 하나만 그린다.
   var uid = 0;
+  // 2026-12-13 오후: 라이트본 확정(mark-light-lime.svg) — 다크본·라이트본을 겹쳐 그리고 site.css가 면에 따라 하나만 보인다.
   function mark() {
-    return '<svg viewBox="0 0 166 166" width="100%" role="img" aria-label="설디그래픽스 별 마크">' + STAR.replace(/\{u\}/g, 'sgs' + (++uid) + '-') + '</svg>';
+    return '<img class="mk-d" src="assets/logo/mark-dark-lime.svg" alt="설디그래픽스 별 마크" width="166" height="166">' +
+           '<img class="mk-l" src="assets/logo/mark-light-lime.svg" alt="" aria-hidden="true" width="166" height="166">';
   }
   function paintMarks(scope) {
     (scope || document).querySelectorAll('.sd-mark').forEach(function (el) {
