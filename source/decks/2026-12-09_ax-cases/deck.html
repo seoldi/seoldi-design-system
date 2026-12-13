@@ -196,6 +196,23 @@ body.showhud .hud { display: block; }
   .slide .s, .slide .glow, .slide .core, .slide .ray, .slide .strike { transition: none !important; }
   .hud, .gridov { display: none !important; }
 }
+
+/* ── 쪽 이동 버튼 · 쪽 목록 (ROI 덱과 같은 구성, 다크판) 2026-12-13 ── */
+.dnav { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; z-index: 50; }
+.dnav .nav { position: absolute; left: 50%; bottom: 48px; height: 32px; translate: -50% 0; display: flex; gap: 8px; pointer-events: auto; }
+.dnav .nav button, .dnav .toc button { font: 600 13px/1 'Pretendard Variable', sans-serif; color: #F5F0E8; cursor: pointer; }
+.dnav .nav button { height: 32px; padding: 0 16px; border: 1px solid rgba(245,240,232,.18); border-radius: 999px; background: #16161A; }
+.dnav .nav button:hover { border-color: #C8FF00; }
+.dnav .nav button:disabled { opacity: .35; cursor: default; border-color: rgba(245,240,232,.18); }
+.dnav .scrim { position: absolute; inset: 0; background: rgba(11,11,12,.72); opacity: 0; visibility: hidden; transition: opacity .3s; pointer-events: auto; }
+.dnav .toc { position: absolute; left: 144px; right: 144px; bottom: 144px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; opacity: 0; visibility: hidden; transform: translateY(24px); transition: all .35s; pointer-events: auto; }
+.dnav.toc-on .scrim, .dnav.toc-on .toc { opacity: 1; visibility: visible; transform: none; }
+.dnav .toc button { text-align: left; background: #16161A; border: 1px solid rgba(245,240,232,.12); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; font-weight: 500; }
+.dnav .toc button:hover, .dnav .toc button.cur { border-color: #C8FF00; }
+.dnav .toc b { font-size: 13px; color: rgba(245,240,232,.5); font-weight: 500; }
+.dnav .toc strong { font-size: 20px; font-weight: 600; }
+.dnav .toc span { font-size: 15px; color: rgba(245,240,232,.62); line-height: 1.5; }
+@media print { .dnav { display: none; } }
 </style>
 </head>
 <body>
@@ -355,6 +372,11 @@ body.showhud .hud { display: block; }
 </section>
 
 <div class="hud" id="hud"></div>
+<div class="dnav" id="dnav">
+  <div class="scrim" id="dscrim"></div>
+  <div class="toc" id="dtoc"></div>
+  <div class="nav"><button id="dprev" aria-label="이전 쪽">‹ 이전</button><button id="dtocBtn">쪽 목록</button><button id="dnext" aria-label="다음 쪽">다음 ›</button></div>
+</div>
 <script>
 const SLIDES = [];
 const STATIC_ALL = location.search.includes('static');
@@ -500,16 +522,19 @@ return { play };
 /* ── 덱 조작 ── */
 const S = [...document.querySelectorAll('.slide')];
 const hud = document.getElementById('hud');
+const DN = document.getElementById('dnav');
 let n = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), S.length) - 1;
 function fit() {
   const f = Math.min(innerWidth / 1920, innerHeight / 1080);
-  S.forEach(s => s.style.transform = `translate(${-960 * f}px,${-540 * f}px) scale(${f})`);
+  S.concat(DN).forEach(s => s.style.transform = `translate(${-960 * f}px,${-540 * f}px) scale(${f})`);
 }
 function go(i) {
   i = Math.min(Math.max(i, 0), S.length - 1);
   S.forEach((s, k) => s.classList.toggle('cur', k === i));
   n = i; history.replaceState(null, '', location.search + '#' + (i + 1));
   hud.textContent = (i + 1) + ' / ' + S.length;
+  document.getElementById('dprev').disabled = i === 0; document.getElementById('dnext').disabled = i === S.length - 1;
+  DN.querySelectorAll('.toc button').forEach(b => b.classList.toggle('cur', +b.dataset.go === i)); DN.classList.remove('toc-on');
   SLIDES[i].play();
 }
 addEventListener('resize', fit);
@@ -521,6 +546,14 @@ addEventListener('keydown', e => {
   else if (e.key === 'h' || e.key === 'H') document.body.classList.toggle('showhud');
 });
 addEventListener('click', () => go(n + 1));
+DN.addEventListener('click', e => e.stopPropagation());   // 버튼·목록 클릭이 '다음 쪽'으로 새지 않게
+document.getElementById('dtoc').innerHTML = S.map((s, k) => `<button data-go="${k}"><b>${k + 1} / ${S.length}</b><strong>${s.dataset.title}</strong><span>${(s.querySelector('h1, h2') || {}).textContent || ''}</span></button>`).join('');
+DN.querySelectorAll('.toc button').forEach(b => b.onclick = () => go(+b.dataset.go));
+document.getElementById('dprev').onclick = () => go(n - 1);
+document.getElementById('dnext').onclick = () => go(n + 1);
+document.getElementById('dtocBtn').onclick = () => DN.classList.toggle('toc-on');
+document.getElementById('dscrim').onclick = () => DN.classList.remove('toc-on');
+addEventListener('keydown', e => { if (e.key === 'Escape') DN.classList.remove('toc-on'); });
 addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h && h - 1 !== n) go(h - 1); });
 addEventListener('beforeprint', () => S.forEach(s => s.classList.add('on', 'lit', 'static')));
 fit();
