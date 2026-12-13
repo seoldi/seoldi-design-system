@@ -40,6 +40,7 @@
 | `profile/20261208_profile_tablet-color_seoldi-com.jpg` | 1626×1994 JPG, 컬러 · 태블릿 든 상반신 | **대외 기본** (사이트·SNS·제안서) | 2026-12-08 |
 | `profile/20261208_profile_tablet-gray-nobg_seoldi-com.png` | 761×738 PNG(투명), 흑백 | seoldi.com about | 2026-12-08 |
 | `profile/20261208_profile_tablet-dark_business-card.png` | 943×666 PNG, 흑백 · 검정 배경 | 디지털 명함 | 2026-12-08 |
+| `profile/Profil_neon.png` | 1396×1837 PNG(투명), 흑백 + 밝은 부분 라임 60% (원본 `Profil_light.png`) | seoldi.com v2 Founder 호버 | 2026-12-13 |
 | `profile/` 증명사진 (파일명 생략) | 496×638 JPG | **이력서·관공서 서류 전용.** 저장소 금지 | — |
 
 ## 명함 (실물 인쇄 완료)
